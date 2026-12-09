@@ -6,13 +6,11 @@ function getDatasheetUrl(partNumber) {
 // NAVIGAZIONE HOME <-> MODULI
 function goHome() {
     document.getElementById('home-screen').classList.add('active');
-    document.getElementById('btn-back-home').classList.remove('visible');
     document.querySelectorAll('.module-card').forEach(c => c.classList.remove('active'));
 }
 
 function openModule(modName) {
     document.getElementById('home-screen').classList.remove('active');
-    document.getElementById('btn-back-home').classList.add('visible');
 
     document.querySelectorAll('.module-card').forEach(c => c.classList.remove('active'));
 

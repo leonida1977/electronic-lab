@@ -52,6 +52,70 @@ body {
     padding: 24px 16px 48px;
 }
 
+/* ==========================================================================
+   TEMA SCURO NATIVO: SCROLLBAR & FRECCETTE INPUT NUMERICI (SPINNERS)
+   ========================================================================== */
+
+:root {
+    color-scheme: dark;
+}
+
+/* Scrollbar scure personalizzate (WebView2 / Chrome / Edge / Safari) */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #24324d #080b12;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #080b12;
+    border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #24324d;
+    border-radius: 999px;
+    border: 2px solid #080b12;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #38bdf8;
+}
+
+::-webkit-scrollbar-corner {
+    background: #080b12;
+}
+
+/* Freccette incremento/decremento su input[type="number"] allineate alle scrollbar */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 24px;
+    margin-right: -4px;
+    cursor: pointer;
+    opacity: 1;
+    background-color: #080b12;
+    border-left: 1px solid rgba(148, 163, 184, 0.14);
+    border-radius: 0 4px 4px 0;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 10px 18px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='18' viewBox='0 0 10 18'%3E%3Cpath d='M2 7 L5 3 L8 7 Z' fill='%2324324d'/%3E%3Cpath d='M2 11 L5 15 L8 11 Z' fill='%2324324d'/%3E%3C/svg%3E");
+    transition: background-color 0.15s ease, background-image 0.15s ease;
+}
+
+input[type="number"]::-webkit-inner-spin-button:hover,
+input[type="number"]::-webkit-outer-spin-button:hover {
+    background-color: #0f1624;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='18' viewBox='0 0 10 18'%3E%3Cpath d='M2 7 L5 3 L8 7 Z' fill='%2338bdf8'/%3E%3Cpath d='M2 11 L5 15 L8 11 Z' fill='%2338bdf8'/%3E%3C/svg%3E");
+}
+
 .workbench {
     max-width: 1080px;
     margin: 0 auto;
@@ -116,30 +180,6 @@ body {
 .header-divider {
     height: 1px;
     background: linear-gradient(90deg, rgba(56, 189, 248, 0.35), rgba(148, 163, 184, 0.08));
-}
-
-.btn-back {
-    display: none;
-    background: var(--bg-elevated);
-    color: var(--text-primary);
-    border: 1px solid var(--border-subtle);
-    padding: 8px 14px;
-    border-radius: var(--radius-sm);
-    font-size: 0.84rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.15s ease;
-}
-
-.btn-back.visible {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.btn-back:hover {
-    border-color: var(--accent-primary);
-    color: var(--accent-primary);
 }
 
 /* ==========================================================================
