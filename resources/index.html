@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electronic / LAB</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="workbench">
+    <!-- HEADER PRINCIPALE -->
+    <header class="workbench-header">
+        <div class="brand-lockup" onclick="goHome()" style="cursor:pointer;">
+            <div class="brand-icon-small">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M2 12H4.2C5.2 12 5.7 9.8 6.5 9.8C7.3 9.8 8.2 15.2 9.2 15.2C10.3 15.2 11.1 5.2 12.2 5.2C13.3 5.2 14.1 18.8 15.2 18.8C16.2 18.8 17 8.5 17.9 8.5C18.7 8.5 19.2 12 20.2 12H22" stroke="#38bdf8" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <div class="brand-text">
+                <h1>Electronic <span class="brand-slash">/</span> <span class="brand-lab">LAB</span></h1>
+                <p>Workbench di progettazione e calcolo elettronico</p>
+            </div>
+        </div>
+        <button id="btn-back-home" class="btn-back" onclick="goHome()">← Strumenti Disponibili</button>
+    </header>
+
+    <div class="header-divider"></div>
+
+    <!-- SCHERMATA HOME: HERO + STRUMENTI DISPONIBILI -->
+    <div id="home-screen" class="home-screen active">
+        <div class="hero-banner">
+            <div class="hero-glow-line"></div>
+            <div class="hero-icon-box">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+                    <path d="M2 12H4.2C5.2 12 5.7 9.8 6.5 9.8C7.3 9.8 8.2 15.2 9.2 15.2C10.3 15.2 11.1 5.2 12.2 5.2C13.3 5.2 14.1 18.8 15.2 18.8C16.2 18.8 17 8.5 17.9 8.5C18.7 8.5 19.2 12 20.2 12H22" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <h2 class="hero-title">Electronic <span class="brand-slash">/</span> <span class="brand-lab">LAB</span></h2>
+            <p class="hero-subtitle">Seleziona uno strumento dalla suite per avviare l'analisi circuitale, il dimensionamento o la selezione dei componenti.</p>
+        </div>
+
+        <div class="tools-grid">
+            <!-- CARD 1: PARALLELO -->
+            <div class="tool-card" onclick="openModule('parallel')">
+                <div class="tool-card-top">
+                    <div class="tool-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M2 7h4M18 7h4M6 4h12v6H6z"/>
+                            <path d="M2 17h4M18 17h4M6 14h12v6H6z"/>
+                            <path d="M4 7v10M20 7v10"/>
+                        </svg>
+                    </div>
+                    <span class="tool-tag">PASSIVI</span>
+                </div>
+                <div>
+                    <h3>Resistenza in Parallelo</h3>
+                    <p>Calcolo della resistenza equivalente (Req) su rami multipli, conduttanza totale e solver inverso per raggiungere un valore target.</p>
+                </div>
+                <div class="tool-card-footer">
+                    <span>Apri strumento</span>
+                    <span class="tool-arrow">→</span>
+                </div>
+            </div>
+
+            <!-- CARD 2: PARTITORE -->
+            <div class="tool-card" onclick="openModule('divider')">
+                <div class="tool-card-top">
+                    <div class="tool-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2v3M9 5h6v5H9zM12 10v4M12 12h7M9 14h6v5H9zM12 19v3"/>
+                        </svg>
+                    </div>
+                    <span class="tool-tag">SEGNALI</span>
+                </div>
+                <div>
+                    <h3>Partitore Resistivo</h3>
+                    <p>Dimensionamento della tensione di uscita (Vout), analisi worst-case delle tolleranze (R1/R2), attenuazione in dB e schema IEC.</p>
+                </div>
+                <div class="tool-card-footer">
+                    <span>Apri strumento</span>
+                    <span class="tool-arrow">→</span>
+                </div>
+            </div>
+
+            <!-- CARD 3: CODICE RESISTENZE -->
+            <div class="tool-card" onclick="openModule('rescode')">
+                <div class="tool-card-top">
+                    <div class="tool-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="4" y="7" width="16" height="10" rx="2"/>
+                            <line x1="1" y1="12" x2="4" y2="12"/>
+                            <line x1="20" y1="12" x2="23" y2="12"/>
+                            <line x1="8" y1="7" x2="8" y2="17"/>
+                            <line x1="12" y1="7" x2="12" y2="17"/>
+                            <line x1="16" y1="7" x2="16" y2="17"/>
+                        </svg>
+                    </div>
+                    <span class="tool-tag">THT &amp; SMD</span>
+                </div>
+                <div>
+                    <h3>Codice Resistenze</h3>
+                    <p>Decodifica interattiva a 4 e 5 bande per resistori assiali e lettore marcature chip SMD (3/4 cifre, notazione R ed EIA-96).</p>
+                </div>
+                <div class="tool-card-footer">
+                    <span>Apri strumento</span>
+                    <span class="tool-arrow">→</span>
+                </div>
+            </div>
+
+            <!-- CARD 4: RICERCA BJT -->
+            <div class="tool-card" onclick="openModule('bjt')">
+                <div class="tool-card-top">
+                    <div class="tool-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="9"/>
+                            <line x1="9" y1="8" x2="9" y2="16"/>
+                            <line x1="5" y1="12" x2="9" y2="12"/>
+                            <line x1="9" y1="10" x2="15" y2="7"/>
+                            <line x1="9" y1="14" x2="15" y2="17"/>
+                        </svg>
+                    </div>
+                    <span class="tool-tag">DISCRETI</span>
+                </div>
+                <div>
+                    <h3>Ricerca BJT</h3>
+                    <p>Database parametrico di transistor bipolari NPN/PNP con filtri per VCEO, corrente IC, guadagno hFE, package e pinout.</p>
+                </div>
+                <div class="tool-card-footer">
+                    <span>Apri strumento</span>
+                    <span class="tool-arrow">→</span>
+                </div>
+            </div>
+
+            <!-- CARD 5: RICERCA MOSFET -->
+            <div class="tool-card" onclick="openModule('mosfet')">
+                <div class="tool-card-top">
+                    <div class="tool-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="9"/>
+                            <line x1="8" y1="8" x2="8" y2="16"/>
+                            <line x1="5" y1="15" x2="8" y2="15"/>
+                            <line x1="11" y1="8" x2="11" y2="10"/>
+                            <line x1="11" y1="11.5" x2="11" y2="13.5"/>
+                            <line x1="11" y1="15" x2="11" y2="17"/>
+                            <line x1="11" y1="9" x2="16" y2="9"/>
+                            <line x1="11" y1="16" x2="16" y2="16"/>
+                        </svg>
+                    </div>
+                    <span class="tool-tag">POTENZA</span>
+                </div>
+                <div>
+                    <h3>Ricerca MOSFET</h3>
+                    <p>Selezione MOSFET N-Channel e P-Channel con filtri per VDS, ID, RDS(on), soglia Logic-Level (3.3V/5V) e carica di Gate.</p>
+                </div>
+                <div class="tool-card-footer">
+                    <span>Apri strumento</span>
+                    <span class="tool-arrow">→</span>
+                </div>
+            </div>
+
+            <!-- CARD 6: CIRCUITI LOGICI -->
+            <div class="tool-card" onclick="openModule('logic')">
+                <div class="tool-card-top">
+                    <div class="tool-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 8h4M3 16h4M17 12h4"/>
+                            <path d="M7 6h5a6 6 0 0 1 0 12H7V6z"/>
+                        </svg>
+                    </div>
+                    <span class="tool-tag">DIGITALE</span>
+                </div>
+                <div>
+                    <h3>Circuiti Logici</h3>
+                    <p>Ricerca integrati logici (serie 74HC, 74HCT, 74LVC, CD4000) per funzione booleana, Schmitt Trigger, tabella di verità e pinout.</p>
+                </div>
+                <div class="tool-card-footer">
+                    <span>Apri strumento</span>
+                    <span class="tool-arrow">→</span>
+                </div>
+            </div>
+
+            <!-- CARD 7: FILTRI PASSIVI (RC, RL, LC, RLC) -->
+            <div class="tool-card" onclick="openModule('rlc')">
+                <div class="tool-card-top">
+                    <div class="tool-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M2 16c3 0 5-9 8-9s4 9 7 9h5"/>
+                            <line x1="2" y1="19" x2="22" y2="19" stroke-dasharray="2 2"/>
+                        </svg>
+                    </div>
+                    <span class="tool-tag">1° &amp; 2° ORDINE</span>
+                </div>
+                <div>
+                    <h3>Filtri Passivi (RC, RL, LC, RLC)</h3>
+                    <p>Analisi di filtri del 1° ordine (RC, RL) e del 2° ordine (LC, RLC) con Bode, schema circuitale e simulazione forme d'onda in uscita.</p>
+                </div>
+                <div class="tool-card-footer">
+                    <span>Apri strumento</span>
+                    <span class="tool-arrow">→</span>
+                </div>
+            </div>
+
+            <!-- CARD 8: RESISTENZA SERIE LED -->
+            <div class="tool-card" onclick="openModule('led')">
+                <div class="tool-card-top">
+                    <div class="tool-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="7 6 7 18 16 12"/>
+                            <line x1="2" y1="12" x2="7" y2="12"/>
+                            <line x1="16" y1="6" x2="16" y2="18"/>
+                            <line x1="16" y1="12" x2="22" y2="12"/>
+                            <line x1="13" y1="4" x2="16" y2="1"/>
+                            <line x1="17" y1="6" x2="20" y2="3"/>
+                        </svg>
+                    </div>
+                    <span class="tool-tag">OPTO</span>
+                </div>
+                <div>
+                    <h3>Resistenza Serie LED</h3>
+                    <p>Calcolo del resistore di limitazione (esatto e serie E24), potenza dissipata, simulazione luminosità e ricerca LED per Part Number.</p>
+                </div>
+                <div class="tool-card-footer">
+                    <span>Apri strumento</span>
+                    <span class="tool-arrow">→</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODULO 1: PARALLELO -->
+    <section id="module-parallel" class="module-card">
+        <div class="card-header">
+            <h2>Resistenza Equivalente in Parallelo</h2>
+            <button class="btn btn-primary" onclick="addBranch()">+ Aggiungi Ramo</button>
+        </div>
+
+        <div class="card-body">
+            <div class="telemetry-grid">
+                <div class="telemetry-box highlight">
+                    <span class="telemetry-label">Resistenza Equivalente (Req)</span>
+                    <span class="telemetry-value" id="par-req-main">30.00 kOhm</span>
+                    <span class="telemetry-sub" id="par-req-sub">30000.00 Ohm | 0.030000 MOhm</span>
+                </div>
+                <div class="telemetry-box">
+                    <span class="telemetry-label">Conduttanza Totale (Geq)</span>
+                    <span class="telemetry-value neutral" id="par-cond">33.33 uS</span>
+                    <span class="telemetry-sub" id="par-branches-count">2 rami attivi</span>
+                </div>
+            </div>
+
+            <div class="branch-list" id="branch-list"></div>
+
+            <div class="solver-panel">
+                <div class="solver-controls">
+                    <span class="solver-label">Target Req:</span>
+                    <input type="number" id="target-val" value="30" step="any" style="width: 100px;" oninput="calcTarget()">
+                    <select id="target-unit" style="width: 85px;" onchange="calcTarget()">
+                        <option value="1">Ohm</option>
+                        <option value="1000" selected>kOhm</option>
+                        <option value="1000000">MOhm</option>
+                    </select>
+                </div>
+                <div class="solver-controls" id="solver-output"></div>
+            </div>
+
+            <div class="schematic-wrapper">
+                <div class="schematic-header">
+                    <span>Schema Equivalente (IEC 60617)</span>
+                    <span class="schematic-badge" id="schema-req-badge">Req = 30.00 kOhm</span>
+                </div>
+                <div class="schematic-canvas">
+                    <svg id="parallel-svg" height="150"></svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODULO 2: PARTITORE -->
+    <section id="module-divider" class="module-card">
+        <div class="card-header">
+            <h2>Partitore Resistivo</h2>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span class="solver-label" style="font-size:0.78rem;">Preset Tolleranza (R1 &amp; R2):</span>
+                <select id="div-tol-preset" style="width: 155px; padding: 6px 28px 6px 10px; font-size: 0.8rem;" onchange="applyDividerTolPreset()">
+                    <option value="0" selected>0% (Ideale)</option>
+                    <option value="0.1">± 0.1% (Precisione)</option>
+                    <option value="0.5">± 0.5%</option>
+                    <option value="1">± 1% (E96 / Metallo)</option>
+                    <option value="2">± 2%</option>
+                    <option value="5">± 5% (E24 / Carbonio)</option>
+                    <option value="10">± 10%</option>
+                    <option value="CUSTOM" disabled>Personalizzata</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <div class="telemetry-grid">
+                <div class="telemetry-box highlight">
+                    <span class="telemetry-label">Tensione di Uscita Nominale (Vout)</span>
+                    <span class="telemetry-value" id="div-vout">6.000 V</span>
+                    <span class="telemetry-sub" id="div-attenuation">Attenuazione: -6.02 dB</span>
+                </div>
+                <div class="telemetry-box" id="div-tol-box">
+                    <span class="telemetry-label">Finestra Vout (Worst-Case Tolleranze)</span>
+                    <span class="telemetry-value neutral" id="div-vout-window" style="font-size:1.25rem;">6.000 V (Ideale)</span>
+                    <span class="telemetry-sub" id="div-vout-spread">Tolleranza 0%: nessuna dispersione (ΔV = 0.0 mV)</span>
+                </div>
+                <div class="telemetry-box">
+                    <span class="telemetry-label">Rapporto (Vout / Vin) &amp; Potenza</span>
+                    <span class="telemetry-value neutral" id="div-ratio">0.5000 (50.00%)</span>
+                    <span class="telemetry-sub" id="div-current">Corrente I: 0.200 mA | Ptot: 2.40 mW</span>
+                </div>
+            </div>
+
+            <div class="divider-inputs">
+                <div class="input-card">
+                    <label>Tensione Ingresso (Vin)</label>
+                    <div class="input-card-row">
+                        <input type="number" id="div-vin" value="12" step="any" oninput="calcDivider()">
+                        <span style="display:flex; align-items:center; padding:0 10px; font-family:var(--font-mono); color:var(--text-secondary); font-weight:600;">V</span>
+                    </div>
+                </div>
+
+                <div class="input-card">
+                    <label>Resistenza Superiore (R1)</label>
+                    <div class="input-card-row">
+                        <input type="number" id="div-r1" value="30" step="any" oninput="calcDivider()">
+                        <select id="div-u1" class="unit-select" onchange="calcDivider()">
+                            <option value="1">Ohm</option>
+                            <option value="1000" selected>kOhm</option>
+                            <option value="1000000">MOhm</option>
+                        </select>
+                    </div>
+                    <div class="input-card-row" style="align-items:center; margin-top:2px;">
+                        <span style="font-size:0.75rem; color:var(--text-secondary); white-space:nowrap;">Tolleranza R1:</span>
+                        <select id="div-t1" style="padding: 5px 26px 5px 8px; font-size:0.8rem;" onchange="onSingleTolChange()">
+                            <option value="0" selected>± 0% (Ideale)</option>
+                            <option value="0.1">± 0.1%</option>
+                            <option value="0.5">± 0.5%</option>
+                            <option value="1">± 1%</option>
+                            <option value="2">± 2%</option>
+                            <option value="5">± 5%</option>
+                            <option value="10">± 10%</option>
+                        </select>
+                    </div>
+                    <div style="font-family:var(--font-mono); color:var(--text-muted); font-size:0.74rem; text-align:right; margin-top:2px;" id="div-r1-range-lbl">Ideale</div>
+                </div>
+
+                <div class="input-card">
+                    <label>Resistenza Inferiore (R2)</label>
+                    <div class="input-card-row">
+                        <input type="number" id="div-r2" value="30" step="any" oninput="calcDivider()">
+                        <select id="div-u2" class="unit-select" onchange="calcDivider()">
+                            <option value="1">Ohm</option>
+                            <option value="1000" selected>kOhm</option>
+                            <option value="1000000">MOhm</option>
+                        </select>
+                    </div>
+                    <div class="input-card-row" style="align-items:center; margin-top:2px;">
+                        <span style="font-size:0.75rem; color:var(--text-secondary); white-space:nowrap;">Tolleranza R2:</span>
+                        <select id="div-t2" style="padding: 5px 26px 5px 8px; font-size:0.8rem;" onchange="onSingleTolChange()">
+                            <option value="0" selected>± 0% (Ideale)</option>
+                            <option value="0.1">± 0.1%</option>
+                            <option value="0.5">± 0.5%</option>
+                            <option value="1">± 1%</option>
+                            <option value="2">± 2%</option>
+                            <option value="5">± 5%</option>
+                            <option value="10">± 10%</option>
+                        </select>
+                    </div>
+                    <div style="font-family:var(--font-mono); color:var(--text-muted); font-size:0.74rem; text-align:right; margin-top:2px;" id="div-r2-range-lbl">Ideale</div>
+                </div>
+            </div>
+
+            <div class="schematic-wrapper">
+                <div class="schematic-header">
+                    <span>Schema Circuitale Partitore (IEC 60617)</span>
+                    <span class="schematic-badge" id="schema-vout-badge">Vout = 6.000 V</span>
+                </div>
+                <div class="schematic-canvas">
+                    <svg id="divider-svg" width="440" height="200" viewBox="0 0 440 200">
+                        <line x1="120" y1="20" x2="120" y2="45" stroke="#94a3b8" stroke-width="2"/>
+                        <circle cx="120" cy="20" r="3.5" fill="#38bdf8"/>
+                        <text x="108" y="24" fill="#f8fafc" font-family="monospace" font-size="12" font-weight="bold" text-anchor="end" id="svg-vin-txt">Vin: 12V</text>
+
+                        <rect x="111" y="45" width="18" height="44" rx="2" fill="#0e131f" stroke="#38bdf8" stroke-width="2"/>
+                        <text x="138" y="65" fill="#38bdf8" font-family="monospace" font-size="12" font-weight="bold" id="svg-r1-title">R1</text>
+                        <text x="138" y="80" fill="#94a3b8" font-family="monospace" font-size="11" id="svg-r1-txt">30 kOhm</text>
+
+                        <line x1="120" y1="89" x2="120" y2="118" stroke="#94a3b8" stroke-width="2"/>
+                        <line x1="120" y1="103" x2="205" y2="103" stroke="#10b981" stroke-width="2"/>
+                        <circle cx="120" cy="103" r="3.5" fill="#10b981"/>
+                        <circle cx="205" cy="103" r="3.5" fill="#10b981"/>
+                        <text x="215" y="100" fill="#10b981" font-family="monospace" font-size="12" font-weight="bold" id="svg-vout-txt">Vout: 6.000 V</text>
+                        <text x="215" y="116" fill="#94a3b8" font-family="monospace" font-size="10.5" id="svg-vout-win-txt">Finestra: Ideale (±0%)</text>
+
+                        <rect x="111" y="118" width="18" height="44" rx="2" fill="#0e131f" stroke="#38bdf8" stroke-width="2"/>
+                        <text x="138" y="138" fill="#38bdf8" font-family="monospace" font-size="12" font-weight="bold" id="svg-r2-title">R2</text>
+                        <text x="138" y="153" fill="#94a3b8" font-family="monospace" font-size="11" id="svg-r2-txt">30 kOhm</text>
+
+                        <line x1="120" y1="162" x2="120" y2="178" stroke="#94a3b8" stroke-width="2"/>
+                        <line x1="106" y1="178" x2="134" y2="178" stroke="#94a3b8" stroke-width="2"/>
+                        <line x1="111" y1="183" x2="129" y2="183" stroke="#94a3b8" stroke-width="1.5"/>
+                        <line x1="116" y1="188" x2="124" y2="188" stroke="#94a3b8" stroke-width="1"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODULO 3: CODICE RESISTENZE -->
+    <section id="module-rescode" class="module-card">
+        <div class="card-header">
+            <h2>Codice Resistenze</h2>
+            <div class="segmented-control">
+                <button id="subbtn-color" class="active" onclick="switchResSubMode('color')">Codice Colori (THT)</button>
+                <button id="subbtn-smd" onclick="switchResSubMode('smd')">Codice SMD</button>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <!-- SOTTO-SEZIONE A: CODICE COLORI -->
+            <div id="subview-color" class="sub-view active">
+                <div class="sub-toolbar">
+                    <span class="solver-label">Numero di bande sul corpo assiale:</span>
+                    <div class="segmented-control">
+                        <button id="btn-4band" class="active" onclick="setBandCount(4)">4 Bande</button>
+                        <button id="btn-5band" onclick="setBandCount(5)">5 Bande</button>
+                    </div>
+                </div>
+
+                <div class="telemetry-grid">
+                    <div class="telemetry-box highlight">
+                        <span class="telemetry-label">Valore Nominale</span>
+                        <span class="telemetry-value" id="cc-nominal">30.000 kOhm</span>
+                        <span class="telemetry-sub" id="cc-exact">30000 Ohm</span>
+                    </div>
+                    <div class="telemetry-box">
+                        <span class="telemetry-label">Tolleranza e Range Ammesso</span>
+                        <span class="telemetry-value neutral" id="cc-tolerance">+/- 5%</span>
+                        <span class="telemetry-sub" id="cc-range">Min: 28.500 kOhm | Max: 31.500 kOhm</span>
+                    </div>
+                </div>
+
+                <div class="bands-grid" id="cc-selectors"></div>
+
+                <div class="schematic-wrapper">
+                    <div class="schematic-header">
+                        <span>Anteprima Componente Assiale</span>
+                        <span class="schematic-badge" id="cc-badge">30.000 kOhm +/- 5%</span>
+                    </div>
+                    <div class="schematic-canvas">
+                        <svg id="resistor-axial-svg" width="460" height="120" viewBox="0 0 460 120"></svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SOTTO-SEZIONE B: CODICE SMD -->
+            <div id="subview-smd" class="sub-view">
+                <div class="telemetry-grid">
+                    <div class="telemetry-box highlight" id="smd-result-box">
+                        <span class="telemetry-label">Valore Decodificato</span>
+                        <span class="telemetry-value" id="smd-value">30.000 kOhm</span>
+                        <span class="telemetry-sub" id="smd-exact">30000 Ohm</span>
+                    </div>
+                    <div class="telemetry-box">
+                        <span class="telemetry-label">Standard Rilevato</span>
+                        <span class="telemetry-value neutral" id="smd-standard">3 Cifre (5%)</span>
+                        <span class="telemetry-sub" id="smd-formula">30 x 10^3 Ohm</span>
+                    </div>
+                </div>
+
+                <div class="input-card">
+                    <label>
+                        <span>Marcatura Stampata sul Chip SMD</span>
+                        <span style="font-family:var(--font-mono); color:var(--text-muted); font-size:0.72rem;">3-Cifre / 4-Cifre / R-Decimale / EIA-96</span>
+                    </label>
+                    <div class="input-card-row">
+                        <input type="text" id="smd-input" value="303" maxlength="6" placeholder="Es: 103, 4702, 4R7, 01C, 0" oninput="decodeSMD()" style="font-size: 1.2rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;">
+                    </div>
+                    <div class="smd-presets">
+                        <button class="preset-chip" onclick="setSMD('303')">303 (30k)</button>
+                        <button class="preset-chip" onclick="setSMD('103')">103 (10k)</button>
+                        <button class="preset-chip" onclick="setSMD('4702')">4702 (47k 1%)</button>
+                        <button class="preset-chip" onclick="setSMD('4R7')">4R7 (4.7 Ohm)</button>
+                        <button class="preset-chip" onclick="setSMD('R022')">R022 (22 mOhm)</button>
+                        <button class="preset-chip" onclick="setSMD('01C')">01C (EIA-96 10k)</button>
+                        <button class="preset-chip" onclick="setSMD('47B')">47B (EIA-96 3.01k)</button>
+                        <button class="preset-chip" onclick="setSMD('000')">000 (Jumper)</button>
+                    </div>
+                </div>
+
+                <div class="schematic-wrapper">
+                    <div class="schematic-header">
+                        <span>Anteprima Package SMD (0603 / 0805 / 1206)</span>
+                        <span class="schematic-badge" id="smd-badge">30.000 kOhm</span>
+                    </div>
+                    <div class="schematic-canvas">
+                        <svg id="resistor-smd-svg" width="380" height="130" viewBox="0 0 380 130"></svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODULO 4: RICERCA BJT -->
+    <section id="module-bjt" class="module-card">
+        <div class="card-header">
+            <h2>Ricerca Parametrica BJT</h2>
+            <div style="display:flex; align-items:center; gap:10px;">
+                <span class="schematic-badge" id="bjt-count-badge">0 dispositivi trovati</span>
+                <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.78rem;" onclick="resetBjtFilters()">Reset Filtri</button>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <div class="param-filter-grid">
+                <div class="input-card">
+                    <label>Sigla / Applicazione</label>
+                    <input type="text" id="bjt-search" placeholder="Es. BC547, 2N2222..." oninput="filterBJT()">
+                </div>
+
+                <div class="input-card">
+                    <label>Polarità Giunzione</label>
+                    <select id="bjt-polarity" onchange="filterBJT()">
+                        <option value="ALL">Tutte (NPN / PNP)</option>
+                        <option value="NPN">NPN</option>
+                        <option value="PNP">PNP</option>
+                    </select>
+                </div>
+
+                <div class="input-card">
+                    <label>Package</label>
+                    <select id="bjt-package" onchange="filterBJT()">
+                        <option value="ALL">Tutti i Package</option>
+                        <option value="TO-92">TO-92 (THT)</option>
+                        <option value="SOT-23">SOT-23 (SMD)</option>
+                        <option value="SOT-89">SOT-89 (SMD)</option>
+                        <option value="SOT-223">SOT-223 (SMD)</option>
+                        <option value="TO-126">TO-126</option>
+                        <option value="TO-220">TO-220</option>
+                        <option value="DPAK">DPAK / TO-252</option>
+                        <option value="TO-3">TO-3</option>
+                    </select>
+                </div>
+
+                <div class="input-card">
+                    <label>VCEO Minima (V)</label>
+                    <input type="number" id="bjt-vceo" placeholder="Es. 40" min="0" step="any" oninput="filterBJT()">
+                </div>
+
+                <div class="input-card">
+                    <label>Corrente IC Min (A)</label>
+                    <input type="number" id="bjt-ic" placeholder="Es. 0.5" min="0" step="any" oninput="filterBJT()">
+                </div>
+
+                <div class="input-card">
+                    <label>Guadagno hFE Min</label>
+                    <input type="number" id="bjt-hfe" placeholder="Es. 100" min="0" step="any" oninput="filterBJT()">
+                </div>
+            </div>
+
+            <div class="data-table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Sigla</th>
+                            <th>Tipo</th>
+                            <th>Package</th>
+                            <th>VCEO</th>
+                            <th>IC Max</th>
+                            <th>Ptot</th>
+                            <th>hFE</th>
+                            <th>fT</th>
+                            <th>Pinout</th>
+                            <th>Datasheet</th>
+                            <th>Applicazione Tipica</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bjt-tbody"></tbody>
+                </table>
+            </div>
+
+            <div class="inspector-panel">
+                <div class="inspector-details">
+                    <h3>
+                        <span id="insp-part">BC547B</span>
+                        <span id="insp-pol" class="type-badge badge-blue">NPN</span>
+                        <span id="insp-pkg" class="tool-tag">TO-92</span>
+                        <a id="insp-ds-link" class="ds-inspector-btn" href="#" target="_blank" rel="noopener noreferrer">Datasheet PDF -&gt;</a>
+                    </h3>
+                    <p id="insp-desc" style="color: var(--text-secondary); font-size: 0.88rem;">Amplificatore basso rumore, uso generale</p>
+                    <div class="specs-pills" id="insp-pills"></div>
+                </div>
+                <div class="schematic-canvas" style="padding: 8px; background: var(--bg-input); border-radius: 8px; border: 1px solid var(--border-subtle);">
+                    <svg id="bjt-pinout-svg" width="240" height="125" viewBox="0 0 240 125"></svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODULO 5: RICERCA MOSFET -->
+    <section id="module-mosfet" class="module-card">
+        <div class="card-header">
+            <h2>Ricerca Parametrica MOSFET</h2>
+            <div style="display:flex; align-items:center; gap:10px;">
+                <span class="schematic-badge" id="mos-count-badge">0 dispositivi trovati</span>
+                <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.78rem;" onclick="resetMosFilters()">Reset Filtri</button>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <div class="param-filter-grid">
+                <div class="input-card">
+                    <label>Sigla / Applicazione</label>
+                    <input type="text" id="mos-search" placeholder="Es. IRLZ44N, BSS138..." oninput="filterMOSFET()">
+                </div>
+
+                <div class="input-card">
+                    <label>Canale</label>
+                    <select id="mos-channel" onchange="filterMOSFET()">
+                        <option value="ALL">Tutti (N-Ch / P-Ch)</option>
+                        <option value="N-CH">N-Channel</option>
+                        <option value="P-CH">P-Channel</option>
+                    </select>
+                </div>
+
+                <div class="input-card">
+                    <label>Pilotaggio Gate</label>
+                    <select id="mos-gate" onchange="filterMOSFET()">
+                        <option value="ALL">Tutti i Livelli</option>
+                        <option value="LOGIC">Logic Level (3.3V / 5V)</option>
+                        <option value="STD">Standard Gate (10V)</option>
+                    </select>
+                </div>
+
+                <div class="input-card">
+                    <label>Package</label>
+                    <select id="mos-package" onchange="filterMOSFET()">
+                        <option value="ALL">Tutti i Package</option>
+                        <option value="SOT-23">SOT-23 (SMD)</option>
+                        <option value="SO-8">SO-8 (SMD)</option>
+                        <option value="DPAK">DPAK / TO-252</option>
+                        <option value="TO-220">TO-220</option>
+                        <option value="TO-247">TO-247</option>
+                    </select>
+                </div>
+
+                <div class="input-card">
+                    <label>VDS Minima (V)</label>
+                    <input type="number" id="mos-vds" placeholder="Es. 30" min="0" step="any" oninput="filterMOSFET()">
+                </div>
+
+                <div class="input-card">
+                    <label>ID Min (A) / RDS Max (mOhm)</label>
+                    <div class="input-card-row">
+                        <input type="number" id="mos-id" placeholder="ID >= A" min="0" step="any" oninput="filterMOSFET()">
+                        <input type="number" id="mos-rds" placeholder="RDS <= mR" min="0" step="any" oninput="filterMOSFET()">
+                    </div>
+                </div>
+            </div>
+
+            <div class="data-table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Sigla</th>
+                            <th>Canale</th>
+                            <th>Package</th>
+                            <th>VDS</th>
+                            <th>ID Max</th>
+                            <th>RDS(on)</th>
+                            <th>VGS(th)</th>
+                            <th>Qg</th>
+                            <th>Gate</th>
+                            <th>Datasheet</th>
+                            <th>Applicazione Tipica</th>
+                        </tr>
+                    </thead>
+                    <tbody id="mos-tbody"></tbody>
+                </table>
+            </div>
+
+            <div class="inspector-panel">
+                <div class="inspector-details">
+                    <h3>
+                        <span id="mos-insp-part">IRLZ44N</span>
+                        <span id="mos-insp-ch" class="type-badge badge-blue">N-CH</span>
+                        <span id="mos-insp-pkg" class="tool-tag">TO-220</span>
+                        <span id="mos-insp-gate" class="type-badge badge-green">LOGIC LEVEL</span>
+                        <a id="mos-insp-ds-link" class="ds-inspector-btn" href="#" target="_blank" rel="noopener noreferrer">Datasheet PDF -&gt;</a>
+                    </h3>
+                    <p id="mos-insp-desc" style="color: var(--text-secondary); font-size: 0.88rem;">MOSFET di potenza Logic-Level per pilotaggio diretto da microcontrollori</p>
+                    <div class="specs-pills" id="mos-insp-pills"></div>
+                </div>
+                <div class="schematic-canvas" style="padding: 8px; background: var(--bg-input); border-radius: 8px; border: 1px solid var(--border-subtle);">
+                    <svg id="mos-pinout-svg" width="250" height="130" viewBox="0 0 250 130"></svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODULO 6: RICERCA CIRCUITI LOGICI -->
+    <section id="module-logic" class="module-card">
+        <div class="card-header">
+            <h2>Ricerca Circuiti Logici (Porte &amp; Buffer)</h2>
+            <div style="display:flex; align-items:center; gap:10px;">
+                <span class="schematic-badge" id="logic-count-badge">0 integrati trovati</span>
+                <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.78rem;" onclick="resetLogicFilters()">Reset Filtri</button>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <div class="param-filter-grid">
+                <div class="input-card">
+                    <label>Sigla / Parola Chiave</label>
+                    <input type="text" id="logic-search" placeholder="Es. 74HC08, 4093, Schmitt..." oninput="filterLogic()">
+                </div>
+
+                <div class="input-card">
+                    <label>Funzione Logica</label>
+                    <select id="logic-func" onchange="filterLogic()">
+                        <option value="ALL">Tutte le Funzioni</option>
+                        <option value="AND">AND</option>
+                        <option value="NAND">NAND</option>
+                        <option value="OR">OR</option>
+                        <option value="NOR">NOR</option>
+                        <option value="NOT">NOT (Inverter)</option>
+                        <option value="SCHMITT">Schmitt Trigger (Squadratore)</option>
+                        <option value="XOR">XOR (OR Esclusivo)</option>
+                        <option value="BUFFER">Buffer / Line Driver</option>
+                    </select>
+                </div>
+
+                <div class="input-card">
+                    <label>Famiglia Logica</label>
+                    <select id="logic-family" onchange="filterLogic()">
+                        <option value="ALL">Tutte le Famiglie</option>
+                        <option value="74HC">74HC (CMOS 2V - 6V)</option>
+                        <option value="74HCT">74HCT (Ingresso TTL 4.5V - 5.5V)</option>
+                        <option value="74LVC">74LVC (Single/Dual Gate 1.65V - 5.5V)</option>
+                        <option value="CD4000">CD4000 (CMOS HV 3V - 15V)</option>
+                    </select>
+                </div>
+
+                <div class="input-card">
+                    <label>Package</label>
+                    <select id="logic-pkg" onchange="filterLogic()">
+                        <option value="ALL">Tutti i Package</option>
+                        <option value="DIP-14 / SOIC-14">DIP-14 / SOIC-14</option>
+                        <option value="DIP-16 / SOIC-16">DIP-16 / SOIC-16</option>
+                        <option value="SOT-23-5">SOT-23-5 (TinyLogic)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="data-table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Sigla</th>
+                            <th>Funzione</th>
+                            <th>Configurazione</th>
+                            <th>Famiglia</th>
+                            <th>VCC Range</th>
+                            <th>tpd Tip.</th>
+                            <th>Package</th>
+                            <th>Datasheet</th>
+                            <th>Descrizione</th>
+                        </tr>
+                    </thead>
+                    <tbody id="logic-tbody"></tbody>
+                </table>
+            </div>
+
+            <div class="inspector-panel">
+                <div class="inspector-details">
+                    <h3>
+                        <span id="log-insp-part">74HC08</span>
+                        <span id="log-insp-func" class="type-badge badge-purple">AND</span>
+                        <span id="log-insp-fam" class="type-badge badge-blue">74HC</span>
+                        <span id="log-insp-pkg" class="tool-tag">DIP-14 / SOIC-14</span>
+                        <a id="log-insp-ds-link" class="ds-inspector-btn" href="#" target="_blank" rel="noopener noreferrer">Datasheet PDF -&gt;</a>
+                    </h3>
+                    <p id="log-insp-desc" style="color: var(--text-secondary); font-size: 0.88rem;">Quad 2-Input AND Gate</p>
+                    <div class="specs-pills" id="log-insp-pills"></div>
+                    <div id="log-insp-truth"></div>
+                </div>
+                <div class="schematic-canvas" style="padding: 10px; background: var(--bg-input); border-radius: 8px; border: 1px solid var(--border-subtle);">
+                    <svg id="logic-pinout-svg" width="275" height="165" viewBox="0 0 275 165"></svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODULO 7: FILTRI PASSIVI (RC, RL, LC, RLC) + SIMULAZIONE SEGNALE -->
+    <section id="module-rlc" class="module-card">
+        <div class="card-header">
+            <h2>Calcolo Filtri Passivi (1° &amp; 2° Ordine)</h2>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+                <!-- Selettore Topologia Componenti -->
+                <div class="segmented-control">
+                    <button id="rlc-top-rc" class="active" onclick="setRlcTopology('RC')">RC (1°)</button>
+                    <button id="rlc-top-rl" onclick="setRlcTopology('RL')">RL (1°)</button>
+                    <button id="rlc-top-lc" onclick="setRlcTopology('LC')">LC (2°)</button>
+                    <button id="rlc-top-rlc" onclick="setRlcTopology('RLC')">RLC (2°)</button>
+                </div>
+                <!-- Selettore Risposta in Frequenza -->
+                <div class="segmented-control">
+                    <button id="rlc-btn-lp" class="active" onclick="setRlcFilterType('LP')">Passa Basso</button>
+                    <button id="rlc-btn-hp" onclick="setRlcFilterType('HP')">Passa Alto</button>
+                    <button id="rlc-btn-bp" onclick="setRlcFilterType('BP')" style="display:none;">Passa Banda</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <div class="telemetry-grid">
+                <div class="telemetry-box highlight">
+                    <span class="telemetry-label" id="rlc-f0-label">Frequenza di Taglio (-3 dB)</span>
+                    <span class="telemetry-value" id="rlc-f0-val">1.592 kHz</span>
+                    <span class="telemetry-sub" id="rlc-w0-sub">wc = 10000.0 rad/s | T = 628.3 us</span>
+                </div>
+                <div class="telemetry-box">
+                    <span class="telemetry-label" id="rlc-mid-label">Costante di Tempo (tau)</span>
+                    <span class="telemetry-value neutral" id="rlc-q-val">tau = 100.0 us</span>
+                    <span class="telemetry-sub" id="rlc-damping-sub">Carica 63.2% in 1 tau | 99.3% in 5 tau</span>
+                </div>
+                <div class="telemetry-box">
+                    <span class="telemetry-label" id="rlc-bw-label">Reattanza a fc &amp; Pendenza</span>
+                    <span class="telemetry-value neutral" id="rlc-bw-val">Xc = R = 100.0 Ohm</span>
+                    <span class="telemetry-sub" id="rlc-z0-sub">Attenuazione: -20 dB/decade (-6 dB/ottava)</span>
+                </div>
+            </div>
+
+            <div class="divider-inputs">
+                <div class="input-card" id="rlc-card-r">
+                    <label>Resistenza (R)</label>
+                    <div class="input-card-row">
+                        <input type="number" id="rlc-r" value="100" step="any" min="0" oninput="calcRLC()">
+                        <select id="rlc-ur" class="unit-select" onchange="calcRLC()">
+                            <option value="0.001">mOhm</option>
+                            <option value="1" selected>Ohm</option>
+                            <option value="1000">kOhm</option>
+                            <option value="1000000">MOhm</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-card" id="rlc-card-l" style="display:none;">
+                    <label>Induttanza (L)</label>
+                    <div class="input-card-row">
+                        <input type="number" id="rlc-l" value="10" step="any" min="0" oninput="calcRLC()">
+                        <select id="rlc-ul" class="unit-select" onchange="calcRLC()">
+                            <option value="1e-9">nH</option>
+                            <option value="1e-6">uH</option>
+                            <option value="1e-3" selected>mH</option>
+                            <option value="1">H</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-card" id="rlc-card-c">
+                    <label>Capacità (C)</label>
+                    <div class="input-card-row">
+                        <input type="number" id="rlc-c" value="1" step="any" min="0" oninput="calcRLC()">
+                        <select id="rlc-uc" class="unit-select" onchange="calcRLC()">
+                            <option value="1e-12">pF</option>
+                            <option value="1e-9">nF</option>
+                            <option value="1e-6" selected>uF</option>
+                            <option value="1e-3">mF</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dual-visual-grid">
+                <div class="schematic-wrapper">
+                    <div class="schematic-header">
+                        <span id="rlc-schema-title">Topologia RC Passa Basso (1° Ordine)</span>
+                        <span class="schematic-badge" id="rlc-schema-badge">-20 dB/dec</span>
+                    </div>
+                    <div class="schematic-canvas" style="display:flex; align-items:center; justify-content:center; min-height:215px;">
+                        <svg id="rlc-circuit-svg" width="380" height="195" viewBox="0 0 380 195"></svg>
+                    </div>
+                </div>
+
+                <div class="schematic-wrapper">
+                    <div class="schematic-header">
+                        <span>Risposta in Frequenza |H(f)| (Bode)</span>
+                        <span class="schematic-badge" id="rlc-bode-badge">fc = 1.592 kHz</span>
+                    </div>
+                    <div class="schematic-canvas" style="display:flex; align-items:center; justify-content:center; min-height:215px;">
+                        <svg id="rlc-bode-svg" width="440" height="195" viewBox="0 0 440 195"></svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEZIONE SIMULAZIONE SEGNALE NEL DOMINIO DEL TEMPO -->
+            <div class="schematic-wrapper" style="gap:16px;">
+                <div class="schematic-header" style="flex-wrap:wrap; gap:10px;">
+                    <span>Simulazione Segnale nel Dominio del Tempo (Regime Permanente)</span>
+                    <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+                        <span style="display:inline-flex; align-items:center; gap:5px; color:#38bdf8; font-family:var(--font-mono); font-size:0.74rem;">
+                            <span style="width:12px; height:2px; background:#38bdf8; display:inline-block;"></span> Vin(t)
+                        </span>
+                        <span style="display:inline-flex; align-items:center; gap:5px; color:#10b981; font-family:var(--font-mono); font-size:0.74rem;">
+                            <span style="width:12px; height:2.5px; background:#10b981; display:inline-block;"></span> Vout(t)
+                        </span>
+                        <span class="schematic-badge" id="sim-ratio-badge">f_sig / fc = 1.00</span>
+                    </div>
+                </div>
+
+                <div class="divider-inputs">
+                    <div class="input-card">
+                        <label>Forma d'Onda Ingresso</label>
+                        <div class="segmented-control" style="width:100%; justify-content:space-between;">
+                            <button id="sim-wave-sine" class="active" style="flex:1; padding:7px 8px;" onclick="setSimWave('sine')">Sinusoidale</button>
+                            <button id="sim-wave-square" style="flex:1; padding:7px 8px;" onclick="setSimWave('square')">Quadrata</button>
+                            <button id="sim-wave-triangle" style="flex:1; padding:7px 8px;" onclick="setSimWave('triangle')">Triangolare</button>
+                        </div>
+                    </div>
+
+                    <div class="input-card">
+                        <label>
+                            <span>Frequenza Segnale (fsig)</span>
+                            <button class="preset-chip" style="padding:1px 6px; font-size:0.68rem;" onclick="syncSimFreqToCutoff()">Imposta = fc</button>
+                        </label>
+                        <div class="input-card-row">
+                            <input type="number" id="sim-freq" value="1.592" step="any" min="0" oninput="calcRLC()">
+                            <select id="sim-ufreq" class="unit-select" onchange="calcRLC()">
+                                <option value="1">Hz</option>
+                                <option value="1000" selected>kHz</option>
+                                <option value="1000000">MHz</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="input-card">
+                        <label>Tensione di Picco (Vp)</label>
+                        <div class="input-card-row">
+                            <input type="number" id="sim-vp" value="5" step="any" min="0" oninput="calcRLC()">
+                            <span style="display:flex; align-items:center; padding:0 10px; font-family:var(--font-mono); color:var(--text-secondary); font-weight:600;">Vp</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="telemetry-grid">
+                    <div class="telemetry-box">
+                        <span class="telemetry-label">Ingresso Vin (Picco / RMS)</span>
+                        <span class="telemetry-value neutral" id="sim-in-stats" style="font-size:1.15rem; color:#38bdf8;">5.000 Vp | 3.536 Vrms</span>
+                        <span class="telemetry-sub" id="sim-period-sub">Periodo T = 628.1 us | 3 cicli visualizzati</span>
+                    </div>
+                    <div class="telemetry-box highlight">
+                        <span class="telemetry-label">Uscita Filtrata Vout (Picco / RMS)</span>
+                        <span class="telemetry-value" id="sim-out-stats" style="font-size:1.15rem;">3.536 Vp | 2.500 Vrms</span>
+                        <span class="telemetry-sub" id="sim-atten-sub">Rapporto Vout/Vin = 0.707 (-3.01 dB)</span>
+                    </div>
+                </div>
+
+                <div class="schematic-canvas" style="padding:4px 0;">
+                    <svg id="rlc-scope-svg" width="840" height="230" viewBox="0 0 840 230" style="width:100%; max-width:840px; height:auto;"></svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODULO 8: RESISTENZA SERIE LED & DATABASE COMPONENTI -->
+    <section id="module-led" class="module-card">
+        <div class="card-header">
+            <h2>Calcolo Resistenza Serie LED &amp; Ricerca Part Number</h2>
+            <div style="display:flex; align-items:center; gap:10px;">
+                <span class="schematic-badge" id="led-count-badge">0 LED trovati</span>
+                <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.78rem;" onclick="resetLedFilters()">Reset Ricerca</button>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <!-- RICERCA LED PER PART NUMBER E PRODUTTORE -->
+            <div class="param-filter-grid">
+                <div class="input-card">
+                    <label>Part Number / Colore / Package</label>
+                    <input type="text" id="led-search" placeholder="Es. WP7113ID, TLHR4400, 0603..." oninput="filterLED()">
+                </div>
+
+                <div class="input-card">
+                    <label>Produttore</label>
+                    <select id="led-mfg" onchange="filterLED()">
+                        <option value="ALL">Tutti i Produttori</option>
+                        <option value="Kingbright">Kingbright</option>
+                        <option value="Vishay">Vishay</option>
+                        <option value="Wurth Elektronik">Wurth Elektronik</option>
+                        <option value="Lite-On">Lite-On</option>
+                        <option value="OSRAM">OSRAM</option>
+                        <option value="Broadcom">Broadcom</option>
+                        <option value="Cree LED">Cree LED</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- TABELLA DATABASE LED -->
+            <div class="data-table-wrap" style="max-height: 230px;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Part Number</th>
+                            <th>Produttore</th>
+                            <th>Colore / λ</th>
+                            <th>Package</th>
+                            <th>Vf Tip.</th>
+                            <th>If Tip.</th>
+                            <th>Datasheet</th>
+                            <th>Note</th>
+                        </tr>
+                    </thead>
+                    <tbody id="led-tbody"></tbody>
+                </table>
+            </div>
+
+            <!-- BANNER LED SELEZIONATO DAL DATABASE -->
+            <div id="led-selected-banner" class="sub-toolbar" style="display:none; border-color: rgba(56, 189, 248, 0.45);">
+                <div style="display:flex; flex-direction:column; gap:3px;">
+                    <span style="font-family:var(--font-mono); font-weight:700; color:#38bdf8; font-size:0.92rem;" id="led-sel-title">WP7113ID (Kingbright)</span>
+                    <span style="font-family:var(--font-mono); font-size:0.78rem; color:var(--text-secondary);" id="led-sel-specs">Vf = 2.00 V • If = 20 mA</span>
+                </div>
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <a id="led-sel-ds" class="ds-inspector-btn" href="#" target="_blank" rel="noopener noreferrer">Datasheet PDF -&gt;</a>
+                    <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.78rem;" onclick="clearSelectedLED()">Scollega</button>
+                </div>
+            </div>
+
+            <!-- TELEMETRIA RISULTATI CALCOLO -->
+            <div class="telemetry-grid">
+                <div class="telemetry-box highlight" id="led-r-box">
+                    <span class="telemetry-label">Resistenza Serie Esatta (R)</span>
+                    <span class="telemetry-value" id="led-r-exact">150.00 Ohm</span>
+                    <span class="telemetry-sub" id="led-r-sub">VR = 3.00 V | Vf tot = 2.00 V (1 LED)</span>
+                </div>
+                <div class="telemetry-box">
+                    <span class="telemetry-label">Valore Commerciale Standard (E24)</span>
+                    <span class="telemetry-value neutral" id="led-e24-val">150.00 Ohm (E24)</span>
+                    <span class="telemetry-sub" id="led-e24-sub">Corrente reale con E24: 20.00 mA</span>
+                </div>
+                <div class="telemetry-box">
+                    <span class="telemetry-label">Potenza Dissipata dal Resistore</span>
+                    <span class="telemetry-value neutral" id="led-power-val">60.00 mW</span>
+                    <span class="telemetry-sub" id="led-power-sub">Taglia: 1/8 W (0.125 W)</span>
+                </div>
+            </div>
+
+            <!-- PARAMETRI ELETTRICI -->
+            <div class="divider-inputs">
+                <div class="input-card">
+                    <label>Tensione Alimentazione (Vs)</label>
+                    <div class="input-card-row">
+                        <input type="number" id="led-vs" value="5" step="any" min="0" oninput="calcLED()">
+                        <span style="display:flex; align-items:center; padding:0 10px; font-family:var(--font-mono); color:var(--text-secondary); font-weight:600;">V</span>
+                    </div>
+                </div>
+
+                <div class="input-card">
+                    <label>Tensione Diretta LED (Vf)</label>
+                    <div class="input-card-row">
+                        <input type="number" id="led-vf" value="2.0" step="any" min="0" oninput="calcLED()">
+                        <span style="display:flex; align-items:center; padding:0 10px; font-family:var(--font-mono); color:var(--text-secondary); font-weight:600;">V</span>
+                    </div>
+                </div>
+
+                <div class="input-card">
+                    <label>Corrente Target LED (If)</label>
+                    <div class="input-card-row">
+                        <input type="number" id="led-if" value="20" step="any" min="0" oninput="calcLED()">
+                        <span style="display:flex; align-items:center; padding:0 10px; font-family:var(--font-mono); color:var(--text-secondary); font-weight:600;">mA</span>
+                    </div>
+                </div>
+
+                <div class="input-card">
+                    <label>Numero LED in Serie</label>
+                    <div class="input-card-row">
+                        <input type="number" id="led-count" value="1" step="1" min="1" max="20" oninput="calcLED()">
+                        <span style="display:flex; align-items:center; padding:0 10px; font-family:var(--font-mono); color:var(--text-secondary); font-weight:600;">pz</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SCHEMA CIRCUITALE INTERATTIVO -->
+            <div class="schematic-wrapper">
+                <div class="schematic-header" style="flex-wrap:wrap; gap:10px;">
+                    <span>Schema Circuitale LED (clicca su SW1 per accendere/spegnere)</span>
+                    <span class="schematic-badge" id="led-schema-badge">R = 150.00 Ohm | If = 20.0 mA</span>
+                </div>
+                <div class="schematic-canvas">
+                    <svg id="led-circuit-svg" width="720" height="240" viewBox="0 0 720 240" style="width:100%; max-width:720px; height:auto;"></svg>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script src="utils.js"></script>
+<script src="passive.js"></script>
+<script src="active.js"></script>
+<script src="led.js"></script>
+<script src="/js/neutralino.js"></script>
+<script>
+  if (typeof Neutralino !== "undefined") {
+    Neutralino.init();
+
+    Neutralino.events.on("windowClose", () => {
+      Neutralino.app.killProcess();
+    });
+
+    document.addEventListener("click", (e) => {
+      const link = e.target.closest("a[href]");
+      if (link && /^https?:\/\//i.test(link.href)) {
+        e.preventDefault();
+        Neutralino.os.open(link.href);
+      }
+    });
+  }
+</script>
+</body>
+</html>
