@@ -179,3 +179,27 @@ function formatFarads(val) {
     if (val >= 1e-9) return (val * 1e9).toFixed(2) + " nF";
     return (val * 1e12).toFixed(2) + " pF";
 }
+
+/* --------------------------------------------------------------------------
+   NUMERO "GREZZO" UNIFORME (SENZA UNITÀ)
+   Punto come separatore decimale, nessun separatore delle migliaia,
+   al massimo maxDecimals decimali, nessuno zero finale inutile.
+   Esempi: 100000 -> "100000", 4.7 -> "4.7", (0.12345, 4) -> "0.1235".
+   Default 3 decimali = stesso arrotondamento di toLocaleString() senza opzioni.
+   Input non numerico, NaN o Infinity -> "---".
+   -------------------------------------------------------------------------- */
+function formatNumber(val, maxDecimals = 3) {
+    if (typeof val !== 'number' || !isFinite(val)) return '---';
+    let dec = Math.round(Number(maxDecimals));
+    if (!isFinite(dec) || dec < 0) dec = 0;
+    if (dec > 20) dec = 20;
+    // 'en-US' + useGrouping:false -> punto decimale, niente migliaia,
+    // stesso arrotondamento (ICU) usato finora da toLocaleString('it-IT')
+    const s = val.toLocaleString('en-US', {
+        useGrouping: false,
+        minimumFractionDigits: 0,
+        maximumFractionDigits: dec
+    });
+    // Evita "-0" quando un valore negativo piccolissimo arrotonda a zero
+    return s === '-0' ? '0' : s;
+}

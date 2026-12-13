@@ -423,7 +423,7 @@ function calcColorCode() {
     const maxOhms = ohms * (1 + tol / 100);
 
     document.getElementById('cc-nominal').textContent = formatOhms(ohms);
-    document.getElementById('cc-exact').textContent = `${ohms.toLocaleString('it-IT', { maximumFractionDigits: 4 })} Ohm`;
+    document.getElementById('cc-exact').textContent = `${formatNumber(ohms, 4)} Ohm`;
     document.getElementById('cc-tolerance').textContent = `+/- ${tol}%`;
     document.getElementById('cc-range').textContent = `Min: ${formatOhms(minOhms)} | Max: ${formatOhms(maxOhms)}`;
     document.getElementById('cc-badge').textContent = `${formatOhms(ohms)} +/- ${tol}%`;
@@ -497,6 +497,33 @@ function decodeSMD() {
         return;
     }
 
+    // EIA-96 (resistori 1%): 2 cifre 01-96 = indice nella serie E96, lettera = moltiplicatore.
+    // R = (valore E96) × moltiplicatore lettera, es. 68C -> 499 × 100 = 49.9 kOhm.
+    // Va controllato PRIMA della notazione R: "NNR" (NN = 01-96) è un EIA-96 valido
+    // con R = ×0.01 (es. 68R -> 4.99 Ohm), non "NN Ohm".
+    if (/^(0[1-9]|[1-8][0-9]|9[0-6])[A-Z]$/.test(raw)) {
+        const idx = parseInt(raw.slice(0, 2), 10) - 1;
+        const letter = raw[2];
+        if (EIA96_MULT[letter] !== undefined) {
+            const base = EIA96_TABLE[idx];
+            const ohms = base * EIA96_MULT[letter];
+            valEl.textContent = formatOhms(ohms);
+            exactEl.textContent = `${formatNumber(ohms, 4)} Ohm`;
+            stdEl.textContent = 'EIA-96 (1%)';
+            let formula = `Codice ${raw.slice(0, 2)} (${base}) × ${EIA96_MULT[letter]}`;
+            if (letter === 'R') {
+                // Ambiguità: su alcune distinte "NNR" indica NN Ohm in notazione R
+                const altOhms = parseInt(raw.slice(0, 2), 10);
+                formula += ` · letto come EIA-96; in notazione R sarebbe ${formatNumber(altOhms)} Ohm`;
+            }
+            formEl.textContent = formula;
+            badgeEl.textContent = `${formatOhms(ohms)} (1%)`;
+            return;
+        }
+    }
+
+    // Notazione R: la R sostituisce la virgola decimale (4R7 = 4.7 Ohm, R22 = 0.22 Ohm).
+    // Include anche "00R" e "97R"-"99R", che non sono codici EIA-96 validi.
     if (/^[0-9]*R[0-9]+$/.test(raw) || /^[0-9]+R[0-9]*$/.test(raw)) {
         const ohms = parseFloat(raw.replace('R', '.'));
         valEl.textContent = formatOhms(ohms);
@@ -507,27 +534,12 @@ function decodeSMD() {
         return;
     }
 
-    if (/^(0[1-9]|[1-8][0-9]|9[0-6])[A-Z]$/.test(raw)) {
-        const idx = parseInt(raw.slice(0, 2), 10) - 1;
-        const letter = raw[2];
-        if (EIA96_MULT[letter] !== undefined) {
-            const base = EIA96_TABLE[idx];
-            const ohms = base * EIA96_MULT[letter];
-            valEl.textContent = formatOhms(ohms);
-            exactEl.textContent = `${ohms.toLocaleString('it-IT', { maximumFractionDigits: 4 })} Ohm`;
-            stdEl.textContent = 'EIA-96 (1%)';
-            formEl.textContent = `Codice ${raw.slice(0, 2)} (${base}) × ${EIA96_MULT[letter]}`;
-            badgeEl.textContent = `${formatOhms(ohms)} (1%)`;
-            return;
-        }
-    }
-
     if (/^[0-9]{3}$/.test(raw)) {
         const sig = parseInt(raw.slice(0, 2), 10);
         const exp = parseInt(raw[2], 10);
         const ohms = sig * Math.pow(10, exp);
         valEl.textContent = formatOhms(ohms);
-        exactEl.textContent = `${ohms.toLocaleString('it-IT')} Ohm`;
+        exactEl.textContent = `${formatNumber(ohms)} Ohm`;
         stdEl.textContent = '3 Cifre (5%)';
         formEl.textContent = `${sig} × 10^${exp} Ohm`;
         badgeEl.textContent = formatOhms(ohms);
@@ -539,7 +551,7 @@ function decodeSMD() {
         const exp = parseInt(raw[3], 10);
         const ohms = sig * Math.pow(10, exp);
         valEl.textContent = formatOhms(ohms);
-        exactEl.textContent = `${ohms.toLocaleString('it-IT')} Ohm`;
+        exactEl.textContent = `${formatNumber(ohms)} Ohm`;
         stdEl.textContent = '4 Cifre (1%)';
         formEl.textContent = `${sig} × 10^${exp} Ohm`;
         badgeEl.textContent = formatOhms(ohms);

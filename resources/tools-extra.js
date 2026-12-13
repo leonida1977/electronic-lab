@@ -258,7 +258,7 @@ function decodeCapCode() {
         const pf = sig * Math.pow(10, exp);
         const farads = pf * 1e-12;
         const tolTxt = tolChar && tolMap[tolChar] ? `Tolleranza ${tolChar} (${tolMap[tolChar]})` : 'Tolleranza non specificata';
-        valEl.textContent = `${formatFarads(farads)} (${pf.toLocaleString('it-IT')} pF)`;
+        valEl.textContent = `${formatFarads(farads)} (${formatNumber(pf)} pF)`;
         subEl.textContent = `${(pf / 1000).toFixed(3)} nF | ${(pf / 1e6).toFixed(6)} uF — ${tolTxt}`;
         return;
     }
