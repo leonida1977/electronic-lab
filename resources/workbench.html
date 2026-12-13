@@ -45,9 +45,9 @@
                 <div class="tool-card-top">
                     <div class="tool-icon">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M2 7h4M18 7h4M6 4h12v6H6z"/>
-                            <path d="M2 17h4M18 17h4M6 14h12v6H6z"/>
-                            <path d="M4 7v10M20 7v10"/>
+                            <path d="M4 7h2M18 7h2M6 4h12v6H6z"/>
+                            <path d="M4 17h2M18 17h2M6 14h12v6H6z"/>
+                            <path d="M4 7v10M20 7v10M2 12h2M20 12h2"/>
                         </svg>
                     </div>
                     <span class="tool-tag">PASSIVI</span>
@@ -70,7 +70,7 @@
                             <path d="M12 2v3M9 5h6v5H9zM12 10v4M12 12h7M9 14h6v5H9zM12 19v3"/>
                         </svg>
                     </div>
-                    <span class="tool-tag">SEGNALI</span>
+                    <span class="tool-tag">PASSIVI</span>
                 </div>
                 <div>
                     <h3>Partitore Resistivo</h3>
@@ -88,18 +88,18 @@
                     <div class="tool-icon">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <rect x="4" y="7" width="16" height="10" rx="2"/>
-                            <line x1="1" y1="12" x2="4" y2="12"/>
-                            <line x1="20" y1="12" x2="23" y2="12"/>
+                            <line x1="2" y1="12" x2="4" y2="12"/>
+                            <line x1="20" y1="12" x2="22" y2="12"/>
                             <line x1="8" y1="7" x2="8" y2="17"/>
                             <line x1="12" y1="7" x2="12" y2="17"/>
                             <line x1="16" y1="7" x2="16" y2="17"/>
                         </svg>
                     </div>
-                    <span class="tool-tag">THT &amp; SMD</span>
+                    <span class="tool-tag">PASSIVI</span>
                 </div>
                 <div>
                     <h3>Codice Resistenze</h3>
-                    <p>Decodifica interattiva a 4 e 5 bande per resistori assiali e lettore marcature chip SMD (3/4 cifre, notazione R ed EIA-96).</p>
+                    <p>Decodifica interattiva a 4 e 5 bande per resistori assiali THT e lettore marcature chip SMD (3/4 cifre, notazione R ed EIA-96).</p>
                 </div>
                 <div class="tool-card-footer">
                     <span>Apri strumento</span>
@@ -146,7 +146,7 @@
                             <line x1="11" y1="16" x2="16" y2="16"/>
                         </svg>
                     </div>
-                    <span class="tool-tag">POTENZA</span>
+                    <span class="tool-tag">DISCRETI</span>
                 </div>
                 <div>
                     <h3>Ricerca MOSFET</h3>
@@ -170,7 +170,7 @@
                     <span class="tool-tag">DIGITALE</span>
                 </div>
                 <div>
-                    <h3>Circuiti Logici</h3>
+                    <h3>Ricerca Circuiti Logici</h3>
                     <p>Ricerca integrati logici (serie 74HC, 74HCT, 74LVC, CD4000) per funzione booleana, Schmitt Trigger, tabella di verità e pinout.</p>
                 </div>
                 <div class="tool-card-footer">
@@ -188,10 +188,10 @@
                             <line x1="2" y1="19" x2="22" y2="19" stroke-dasharray="2 2"/>
                         </svg>
                     </div>
-                    <span class="tool-tag">1° &amp; 2° ORDINE</span>
+                    <span class="tool-tag">FILTRI</span>
                 </div>
                 <div>
-                    <h3>Filtri Passivi (RC, RL, LC, RLC)</h3>
+                    <h3>Filtri Passivi RC / RLC</h3>
                     <p>Analisi di filtri del 1° ordine (RC, RL) e del 2° ordine (LC, RLC) con Bode, schema circuitale e simulazione forme d'onda in uscita.</p>
                 </div>
                 <div class="tool-card-footer">
@@ -209,8 +209,8 @@
                             <line x1="2" y1="12" x2="7" y2="12"/>
                             <line x1="16" y1="6" x2="16" y2="18"/>
                             <line x1="16" y1="12" x2="22" y2="12"/>
-                            <line x1="13" y1="4" x2="16" y2="1"/>
-                            <line x1="17" y1="6" x2="20" y2="3"/>
+                            <path d="M12 6l3-3M13 3h2v2"/>
+                            <path d="M18 9l3-3M19 6h2v2"/>
                         </svg>
                     </div>
                     <span class="tool-tag">OPTO</span>
@@ -233,7 +233,7 @@
                             <path d="M3 17h4V7h6v10h4V7h4"/>
                         </svg>
                     </div>
-                    <span class="tool-tag">TIMER IC</span>
+                    <span class="tool-tag">TIMER</span>
                 </div>
                 <div>
                     <h3>Timer &amp; Oscillatore NE555</h3>
@@ -254,10 +254,10 @@
                             <path d="M8 15v5M12 15v5M16 15v5"/>
                         </svg>
                     </div>
-                    <span class="tool-tag">POWER</span>
+                    <span class="tool-tag">ALIMENTAZIONE</span>
                 </div>
                 <div>
-                    <h3>Regolatori LM317 / 78xx</h3>
+                    <h3>Regolatori Lineari</h3>
                     <p>Dimensionamento partitore Vout, verifica dropout, potenza dissipata e stima della temperatura di giunzione.</p>
                 </div>
                 <div class="tool-card-footer">
@@ -275,10 +275,10 @@
                             <path d="M9 16h2v-2a3 3 0 1 1 2 0v2h2"/>
                         </svg>
                     </div>
-                    <span class="tool-tag">CORE</span>
+                    <span class="tool-tag">FONDAMENTALI</span>
                 </div>
                 <div>
-                    <h3>Legge di Ohm &amp; Serie E12/E24</h3>
+                    <h3>Legge di Ohm &amp; Serie E</h3>
                     <p>Calcolo rapido V, I, R, P da 2 grandezze e ricerca immediata del valore commerciale E12 / E24 / E96.</p>
                 </div>
                 <div class="tool-card-footer">
@@ -315,11 +315,11 @@
                             <path d="M4 6h6l4 6h6M4 18h8l3-4h5"/>
                         </svg>
                     </div>
-                    <span class="tool-tag">IPC-2221</span>
+                    <span class="tool-tag">PCB</span>
                 </div>
                 <div>
                     <h3>Larghezza Piste PCB</h3>
-                    <p>Calcolo tracce in mm e mil per layer esterni/interni in base a corrente, rame oz e sovratemperatura ΔT.</p>
+                    <p>Calcolo tracce in mm e mil per layer esterni/interni in base a corrente, rame oz e sovratemperatura ΔT (IPC-2221).</p>
                 </div>
                 <div class="tool-card-footer">
                     <span>Apri strumento</span>
