@@ -11,7 +11,7 @@
 <div class="workbench">
     <!-- HEADER PRINCIPALE -->
     <header class="workbench-header">
-        <div class="brand-lockup" onclick="goHome()" style="cursor:pointer;">
+        <div class="brand-lockup" onclick="goHome()" style="cursor:pointer;" title="Torna alla Home">
             <div class="brand-icon-small">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                     <path d="M2 12H4.2C5.2 12 5.7 9.8 6.5 9.8C7.3 9.8 8.2 15.2 9.2 15.2C10.3 15.2 11.1 5.2 12.2 5.2C13.3 5.2 14.1 18.8 15.2 18.8C16.2 18.8 17 8.5 17.9 8.5C18.7 8.5 19.2 12 20.2 12H22" stroke="#38bdf8" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
@@ -218,6 +218,108 @@
                 <div>
                     <h3>Resistenza Serie LED</h3>
                     <p>Calcolo del resistore di limitazione (esatto e serie E24), potenza dissipata, simulazione luminosità e ricerca LED per Part Number.</p>
+                </div>
+                <div class="tool-card-footer">
+                    <span>Apri strumento</span>
+                    <span class="tool-arrow">→</span>
+                </div>
+            </div>
+
+            <!-- CARD 9: TIMER NE555 -->
+            <div class="tool-card" onclick="openModule('ne555')">
+                <div class="tool-card-top">
+                    <div class="tool-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 17h4V7h6v10h4V7h4"/>
+                        </svg>
+                    </div>
+                    <span class="tool-tag">TIMER IC</span>
+                </div>
+                <div>
+                    <h3>Timer &amp; Oscillatore NE555</h3>
+                    <p>Calcolo configurazione Astabile e Monostabile, frequenza, duty cycle, tempi TH/TL e forma d'onda sul Pin 3.</p>
+                </div>
+                <div class="tool-card-footer">
+                    <span>Apri strumento</span>
+                    <span class="tool-arrow">→</span>
+                </div>
+            </div>
+
+            <!-- CARD 10: REGOLATORI LINEARI -->
+            <div class="tool-card" onclick="openModule('reg')">
+                <div class="tool-card-top">
+                    <div class="tool-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="4" y="5" width="16" height="10" rx="2"/>
+                            <path d="M8 15v5M12 15v5M16 15v5"/>
+                        </svg>
+                    </div>
+                    <span class="tool-tag">POWER</span>
+                </div>
+                <div>
+                    <h3>Regolatori LM317 / 78xx</h3>
+                    <p>Dimensionamento partitore Vout, verifica dropout, potenza dissipata e stima della temperatura di giunzione.</p>
+                </div>
+                <div class="tool-card-footer">
+                    <span>Apri strumento</span>
+                    <span class="tool-arrow">→</span>
+                </div>
+            </div>
+
+            <!-- CARD 11: LEGGE DI OHM & E-SERIES -->
+            <div class="tool-card" onclick="openModule('ohm')">
+                <div class="tool-card-top">
+                    <div class="tool-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="M9 16h2v-2a3 3 0 1 1 2 0v2h2"/>
+                        </svg>
+                    </div>
+                    <span class="tool-tag">CORE</span>
+                </div>
+                <div>
+                    <h3>Legge di Ohm &amp; Serie E12/E24</h3>
+                    <p>Calcolo rapido V, I, R, P da 2 grandezze e ricerca immediata del valore commerciale E12 / E24 / E96.</p>
+                </div>
+                <div class="tool-card-footer">
+                    <span>Apri strumento</span>
+                    <span class="tool-arrow">→</span>
+                </div>
+            </div>
+
+            <!-- CARD 12: CONDENSATORI & INDUTTORI -->
+            <div class="tool-card" onclick="openModule('capind')">
+                <div class="tool-card-top">
+                    <div class="tool-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 12h7M14 12h7M10 6v12M14 6v12"/>
+                        </svg>
+                    </div>
+                    <span class="tool-tag">PASSIVI</span>
+                </div>
+                <div>
+                    <h3>Condensatori &amp; Induttori</h3>
+                    <p>Decodifica marcature ceramiche/poliestere (es. 104, 472J) e calcolo capacità equivalente serie/parallelo.</p>
+                </div>
+                <div class="tool-card-footer">
+                    <span>Apri strumento</span>
+                    <span class="tool-arrow">→</span>
+                </div>
+            </div>
+
+            <!-- CARD 13: LARGHEZZA PISTE PCB -->
+            <div class="tool-card" onclick="openModule('pcb')">
+                <div class="tool-card-top">
+                    <div class="tool-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 6h6l4 6h6M4 18h8l3-4h5"/>
+                        </svg>
+                    </div>
+                    <span class="tool-tag">IPC-2221</span>
+                </div>
+                <div>
+                    <h3>Larghezza Piste PCB</h3>
+                    <p>Calcolo tracce in mm e mil per layer esterni/interni in base a corrente, rame oz e sovratemperatura ΔT.</p>
                 </div>
                 <div class="tool-card-footer">
                     <span>Apri strumento</span>
@@ -799,14 +901,12 @@
         <div class="card-header">
             <h2>Calcolo Filtri Passivi (1° &amp; 2° Ordine)</h2>
             <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
-                <!-- Selettore Topologia Componenti -->
                 <div class="segmented-control">
                     <button id="rlc-top-rc" class="active" onclick="setRlcTopology('RC')">RC (1°)</button>
                     <button id="rlc-top-rl" onclick="setRlcTopology('RL')">RL (1°)</button>
                     <button id="rlc-top-lc" onclick="setRlcTopology('LC')">LC (2°)</button>
                     <button id="rlc-top-rlc" onclick="setRlcTopology('RLC')">RLC (2°)</button>
                 </div>
-                <!-- Selettore Risposta in Frequenza -->
                 <div class="segmented-control">
                     <button id="rlc-btn-lp" class="active" onclick="setRlcFilterType('LP')">Passa Basso</button>
                     <button id="rlc-btn-hp" onclick="setRlcFilterType('HP')">Passa Alto</button>
@@ -1096,12 +1196,283 @@
             </div>
         </div>
     </section>
+
+    <!-- MODULO 9: TIMER & OSCILLATORE NE555 -->
+    <section id="module-ne555" class="module-card">
+        <div class="card-header">
+            <h2>Timer &amp; Oscillatore NE555</h2>
+            <div class="segmented-control">
+                <button id="ne555-btn-astable" class="active" onclick="setNe555Mode('astable')">Astabile (Oscillatore)</button>
+                <button id="ne555-btn-mono" onclick="setNe555Mode('mono')">Monostabile (Timer)</button>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="telemetry-grid">
+                <div class="telemetry-box highlight">
+                    <span id="ne555-primary-lbl" class="telemetry-label">Frequenza di Oscillazione (f)</span>
+                    <span id="ne555-primary-val" class="telemetry-value">0.00 Hz</span>
+                    <span id="ne555-primary-sub" class="telemetry-sub">---</span>
+                </div>
+                <div class="telemetry-box">
+                    <span class="telemetry-label">Duty Cycle / Configurazione</span>
+                    <span id="ne555-duty-val" class="telemetry-value neutral">0.00 %</span>
+                    <span id="ne555-duty-sub" class="telemetry-sub">---</span>
+                </div>
+                <div class="telemetry-box">
+                    <span class="telemetry-label">Tempi di Carica / Scarica</span>
+                    <span id="ne555-times-val" class="telemetry-value neutral">---</span>
+                    <span id="ne555-times-sub" class="telemetry-sub">---</span>
+                </div>
+            </div>
+            <div class="divider-inputs">
+                <div class="input-card">
+                    <label>Resistenza R1 (tra VCC e Pin 7)</label>
+                    <div class="input-card-row">
+                        <input type="number" id="ne555-r1" value="10" step="any" min="0.1" oninput="calcNE555()">
+                        <select id="ne555-ur1" class="unit-select" onchange="calcNE555()">
+                            <option value="1">Ohm</option>
+                            <option value="1000" selected>kOhm</option>
+                            <option value="1000000">MOhm</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="input-card" id="ne555-r2-card">
+                    <label>Resistenza R2 (tra Pin 7 e Pin 6/2)</label>
+                    <div class="input-card-row">
+                        <input type="number" id="ne555-r2" value="47" step="any" min="0.1" oninput="calcNE555()">
+                        <select id="ne555-ur2" class="unit-select" onchange="calcNE555()">
+                            <option value="1">Ohm</option>
+                            <option value="1000" selected>kOhm</option>
+                            <option value="1000000">MOhm</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="input-card">
+                    <label>Condensatore C (Pin 6/2 verso GND)</label>
+                    <div class="input-card-row">
+                        <input type="number" id="ne555-c" value="10" step="any" min="0.001" oninput="calcNE555()">
+                        <select id="ne555-uc" class="unit-select" onchange="calcNE555()">
+                            <option value="1e-12">pF</option>
+                            <option value="1e-9">nF</option>
+                            <option value="1e-6" selected>uF</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="schematic-wrapper">
+                <div class="schematic-header">
+                    <span>Forma d'onda sul Pin 3 (Output)</span>
+                    <span id="ne555-badge" class="schematic-badge">---</span>
+                </div>
+                <div class="schematic-canvas">
+                    <svg id="ne555-wave-svg" width="680" height="150" viewBox="0 0 680 150"></svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODULO 10: REGOLATORI LINEARI -->
+    <section id="module-reg" class="module-card">
+        <div class="card-header">
+            <h2>Regolatori di Tensione (LM317 / AMS1117 / 78xx)</h2>
+        </div>
+        <div class="card-body">
+            <div class="telemetry-grid">
+                <div class="telemetry-box highlight">
+                    <span class="telemetry-label">Resistenza R2 Calcolata</span>
+                    <span id="reg-r2-val" class="telemetry-value">---</span>
+                    <span id="reg-r2-sub" class="telemetry-sub">---</span>
+                </div>
+                <div id="reg-pwr-box" class="telemetry-box">
+                    <span class="telemetry-label">Potenza Dissipata in Calore</span>
+                    <span id="reg-pwr-val" class="telemetry-value">0.00 W</span>
+                    <span id="reg-pwr-sub" class="telemetry-sub">---</span>
+                </div>
+                <div class="telemetry-box">
+                    <span class="telemetry-label">Temperatura Giunzione Stimata</span>
+                    <span id="reg-temp-val" class="telemetry-value neutral">25.0 °C</span>
+                    <span id="reg-temp-sub" class="telemetry-sub">---</span>
+                </div>
+            </div>
+            <div class="divider-inputs">
+                <div class="input-card">
+                    <label>Integrato Regolatore</label>
+                    <select id="reg-ic" onchange="calcRegulator()">
+                        <option value="LM317" selected>LM317 (Regolabile 1.25V - 37V)</option>
+                        <option value="AMS1117">AMS1117-ADJ (LDO Regolabile)</option>
+                        <option value="7805">L7805 (Fisso +5.0 V)</option>
+                        <option value="7812">L7812 (Fisso +12.0 V)</option>
+                    </select>
+                </div>
+                <div class="input-card">
+                    <label>Tensione Ingresso Vin (V)</label>
+                    <input type="number" id="reg-vin" value="12" step="0.1" min="0" oninput="calcRegulator()">
+                </div>
+                <div class="input-card" id="reg-vout-card">
+                    <label>Tensione Uscita Target Vout (V)</label>
+                    <input type="number" id="reg-vout" value="5.0" step="0.1" min="1.25" oninput="calcRegulator()">
+                </div>
+                <div class="input-card" id="reg-r1-card">
+                    <label>Resistenza R1 (tra Vout e ADJ, Ohm)</label>
+                    <input type="number" id="reg-r1" value="240" step="1" min="10" oninput="calcRegulator()">
+                </div>
+                <div class="input-card">
+                    <label>Corrente di Carico (mA)</label>
+                    <input type="number" id="reg-iload" value="350" step="10" min="0" oninput="calcRegulator()">
+                </div>
+                <div class="input-card">
+                    <label>Package / Dissipazione (RthJA)</label>
+                    <select id="reg-pkg-rth" onchange="calcRegulator()">
+                        <option value="65" selected>TO-220 senza dissipatore (65 °C/W)</option>
+                        <option value="22">TO-220 con dissipatore medio (22 °C/W)</option>
+                        <option value="90">SOT-223 su PCB standard (90 °C/W)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODULO 11: LEGGE DI OHM & E-SERIES -->
+    <section id="module-ohm" class="module-card">
+        <div class="card-header">
+            <h2>Legge di Ohm, Potenza &amp; Serie Standard E12 / E24 / E96</h2>
+            <button class="btn btn-secondary" onclick="clearOhmFields()">Svuota Campi Ohm</button>
+        </div>
+        <div class="card-body">
+            <div class="telemetry-grid">
+                <div class="telemetry-box highlight">
+                    <span class="telemetry-label">Risultato Legge di Ohm</span>
+                    <span id="ohm-result-main" class="telemetry-value">---</span>
+                    <span id="ohm-result-sub" class="telemetry-sub">---</span>
+                </div>
+                <div class="telemetry-box">
+                    <span class="telemetry-label">Valore Commerciale Più Vicino</span>
+                    <span id="eseries-result-val" class="telemetry-value neutral">---</span>
+                    <span id="eseries-result-sub" class="telemetry-sub">---</span>
+                </div>
+            </div>
+            <div class="divider-inputs">
+                <div class="input-card"><label>Tensione V (Volt)</label><input type="number" id="ohm-v" value="12" step="any" oninput="calcOhmSuite()"></div>
+                <div class="input-card"><label>Corrente I (mA)</label><input type="number" id="ohm-i" value="" placeholder="Calcolato" step="any" oninput="calcOhmSuite()"></div>
+                <div class="input-card"><label>Resistenza R (Ohm)</label><input type="number" id="ohm-r" value="470" step="any" oninput="calcOhmSuite()"></div>
+                <div class="input-card"><label>Potenza P (mW)</label><input type="number" id="ohm-p" value="" placeholder="Calcolato" step="any" oninput="calcOhmSuite()"></div>
+            </div>
+            <div class="divider-inputs">
+                <div class="input-card">
+                    <label>Cerca Valore Reale E12 / E24 / E96</label>
+                    <div class="input-card-row">
+                        <input type="number" id="eseries-target" value="138" step="any" min="0.01" oninput="calcOhmSuite()">
+                        <select id="eseries-unit" class="unit-select" onchange="calcOhmSuite()">
+                            <option value="1" selected>Ohm</option>
+                            <option value="1000">kOhm</option>
+                            <option value="1000000">MOhm</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODULO 12: CONDENSATORI & INDUTTORI -->
+    <section id="module-capind" class="module-card">
+        <div class="card-header">
+            <h2>Condensatori: Codici Stampati &amp; Serie / Parallelo</h2>
+        </div>
+        <div class="card-body">
+            <div class="telemetry-grid">
+                <div class="telemetry-box highlight">
+                    <span class="telemetry-label">Capacità Decodificata</span>
+                    <span id="cap-code-val" class="telemetry-value">100.00 nF</span>
+                    <span id="cap-code-sub" class="telemetry-sub">---</span>
+                </div>
+                <div class="telemetry-box">
+                    <span class="telemetry-label">C1 + C2 in Parallelo</span>
+                    <span id="ci-par-val" class="telemetry-value neutral">---</span>
+                    <span class="telemetry-sub">Ceq = C1 + C2</span>
+                </div>
+                <div class="telemetry-box">
+                    <span class="telemetry-label">C1 + C2 in Serie</span>
+                    <span id="ci-ser-val" class="telemetry-value neutral">---</span>
+                    <span class="telemetry-sub">Ceq = (C1 · C2) / (C1 + C2)</span>
+                </div>
+            </div>
+            <div class="divider-inputs">
+                <div class="input-card">
+                    <label>Codice Stampato sul Condensatore</label>
+                    <input type="text" id="cap-code-input" value="104K" maxlength="5" oninput="calcCapInd()">
+                </div>
+                <div class="input-card">
+                    <label>Condensatore C1</label>
+                    <div class="input-card-row">
+                        <input type="number" id="ci-v1" value="100" step="any" min="0" oninput="calcCapInd()">
+                        <select id="ci-u1" class="unit-select" onchange="calcCapInd()">
+                            <option value="1e-12">pF</option>
+                            <option value="1e-9" selected>nF</option>
+                            <option value="1e-6">uF</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="input-card">
+                    <label>Condensatore C2</label>
+                    <div class="input-card-row">
+                        <input type="number" id="ci-v2" value="100" step="any" min="0" oninput="calcCapInd()">
+                        <select id="ci-u2" class="unit-select" onchange="calcCapInd()">
+                            <option value="1e-12">pF</option>
+                            <option value="1e-9" selected>nF</option>
+                            <option value="1e-6">uF</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODULO 13: LARGHEZZA PISTE PCB -->
+    <section id="module-pcb" class="module-card">
+        <div class="card-header">
+            <h2>Larghezza Piste PCB (Standard IPC-2221)</h2>
+        </div>
+        <div class="card-body">
+            <div class="telemetry-grid">
+                <div class="telemetry-box highlight">
+                    <span class="telemetry-label">Larghezza Minima Consigliata</span>
+                    <span id="pcb-ext-val" class="telemetry-value">---</span>
+                    <span id="pcb-ext-sub" class="telemetry-sub">---</span>
+                </div>
+                <div class="telemetry-box">
+                    <span class="telemetry-label">Confronto Altro Layer</span>
+                    <span id="pcb-int-val" class="telemetry-value neutral">---</span>
+                    <span id="pcb-int-sub" class="telemetry-sub">---</span>
+                </div>
+            </div>
+            <div class="divider-inputs">
+                <div class="input-card"><label>Corrente Continua (A)</label><input type="number" id="pcb-curr" value="2.0" step="0.1" min="0.05" oninput="calcPCB()"></div>
+                <div class="input-card">
+                    <label>Spessore Rame</label>
+                    <select id="pcb-oz" onchange="calcPCB()">
+                        <option value="1" selected>1 oz/ft² (35 um — Standard)</option>
+                        <option value="2">2 oz/ft² (70 um — Potenza)</option>
+                        <option value="0.5">0.5 oz/ft² (17.5 um — Multilayer)</option>
+                    </select>
+                </div>
+                <div class="input-card"><label>Sovratemperatura Max ΔT (°C)</label><input type="number" id="pcb-dt" value="10" step="1" min="5" oninput="calcPCB()"></div>
+                <div class="input-card">
+                    <label>Posizione Traccia</label>
+                    <select id="pcb-layer" onchange="calcPCB()">
+                        <option value="ext" selected>Layer Esterno (Top / Bottom)</option>
+                        <option value="int">Layer Interno (Inner Plane)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
 </div>
 
 <script src="utils.js"></script>
 <script src="passive.js"></script>
 <script src="active.js"></script>
 <script src="led.js"></script>
+<script src="tools-extra.js"></script>
 <script src="/js/neutralino.js"></script>
 <script>
   if (typeof Neutralino !== "undefined") {

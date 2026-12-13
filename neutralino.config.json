@@ -1,11 +1,11 @@
 {
-  "": "https://raw.githubusercontent.com/neutralinojs/neutralinojs/main/schemas/neutralino.config.schema.json",
+  "$schema": "https://raw.githubusercontent.com/neutralinojs/neutralinojs/main/schemas/neutralino.config.schema.json",
   "applicationId": "com.electroniclab.app",
   "version": "1.0.0",
   "defaultMode": "window",
   "port": 0,
   "documentRoot": "/resources/",
-  "url": "/",
+  "url": "/workbench.html",
   "enableServer": true,
   "enableNativeAPI": true,
   "tokenSecurity": "one-time",
