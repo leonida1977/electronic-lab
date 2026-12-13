@@ -17,7 +17,7 @@ Workbench di progettazione, simulazione e calcolo elettronico disponibile sia co
 9. **Timer & Oscillatore NE555** — Modalità Astabile e Monostabile con forma d'onda e tempi $T_{high}/T_{low}$.
 10. **Regolatori Lineari (LM317 / 78xx)** — Calcolo partitore $V_{out}$, dissipazione termica e temperatura di giunzione.
 11. **Legge di Ohm, Potenza & E-Series Matcher** — Calcolatore 4 grandezze ($V, I, R, P$) e ricerca valori standard E12/E24/E96.
-12. **Condensatori & Induttori** — Decodifica marcature (es. `104`, `472J`) e calcolo serie/parallelo.
+12. **Condensatori & Induttori** — Condensatori: decodifica marcature (es. `104`, `472J`) e serie/parallelo. Induttori: marcature SMD (es. `101`, `4R7`, `4N7`), codice colori a 4 bande, serie/parallelo (senza mutua induttanza) e reattanza XL.
 13. **Larghezza Piste PCB (IPC-2221)** — Dimensionamento tracce in `mm` e `mil` per tracce esterne e interne.
 
 ## Avvio Locale
