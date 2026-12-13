@@ -283,6 +283,182 @@ function calcCapInd() {
 }
 
 /* --------------------------------------------------------------------------
+   4b. INDUTTORI (MARCATURE SMD, CODICE COLORI, SERIE/PARALLELO, REATTANZA)
+   Tutti i calcoli interni sono in Henry (SI). Ogni blocco ha la sua funzione
+   ed è indipendente: se il markup di un blocco manca, gli altri funzionano.
+   -------------------------------------------------------------------------- */
+
+// Imposta valore, sottotitolo e stato (warning) di un riquadro telemetria
+function setIndBox(valId, subId, valText, subText, isWarning) {
+    const valEl = document.getElementById(valId);
+    const subEl = document.getElementById(subId);
+    if (valEl) valEl.textContent = valText;
+    if (subEl) subEl.textContent = subText;
+    const box = valEl?.closest?.('.telemetry-box');
+    if (box) box.classList.toggle('warning', !!isWarning);
+}
+
+// Lettere di tolleranza EIA usate sugli induttori SMD
+const IND_TOL_LETTERS = { F: '±1%', G: '±2%', J: '±5%', K: '±10%', M: '±20%' };
+
+/* Funzione pura: decodifica una marcatura SMD di induttore.
+   - 3 cifre: due cifre significative + moltiplicatore 10^n (es. 101 = 10·10^1 = 100)
+   - R come punto decimale (es. 4R7 = 4.7 ; R47 = 0.47 ; 10R = 10)
+   - N come punto decimale, sempre in nH (es. 4N7 = 4.7 nH; convenzione RF)
+   Lettera di tolleranza finale opzionale (F, G, J, K, M).
+   baseUnit: 1e-6 (uH) o 1e-9 (nH). Ritorna { henries, tolLetter, forcedNh } oppure { error }. */
+function parseIndSmdCode(code, baseUnit) {
+    const raw = String(code || '').trim().toUpperCase();
+    if (raw === '') return { error: 'Inserisci una marcatura (es. 101, 4R7, R47)' };
+
+    let body = raw;
+    let tolLetter = '';
+    // La lettera finale è tolleranza solo se il resto è un codice valido (es. "4R7M", "101K")
+    const tolMatch = raw.match(/^(.+?)([FGJKM])$/);
+    if (tolMatch && /^(\d{3}|\d*[RN]\d*)$/.test(tolMatch[1])) {
+        body = tolMatch[1];
+        tolLetter = tolMatch[2];
+    }
+
+    // Notazione 3 cifre: Lbase = (d1d2) · 10^d3
+    if (/^\d{3}$/.test(body)) {
+        const sig = parseInt(body.slice(0, 2), 10);
+        const exp = parseInt(body[2], 10);
+        return { henries: sig * Math.pow(10, exp) * baseUnit, tolLetter, forcedNh: false };
+    }
+
+    // Notazione con R o N come punto decimale (una sola lettera, almeno una cifra)
+    const decMatch = body.match(/^(\d*)([RN])(\d*)$/);
+    if (decMatch && (decMatch[1] + decMatch[3]).length > 0 && (decMatch[1] + decMatch[3]).length <= 3) {
+        const num = parseFloat(`${decMatch[1] || '0'}.${decMatch[3] || '0'}`);
+        const forcedNh = decMatch[2] === 'N';
+        const unit = forcedNh ? 1e-9 : baseUnit;
+        if (num <= 0) return { error: 'Il valore decodificato è zero: codice non valido' };
+        return { henries: num * unit, tolLetter, forcedNh };
+    }
+
+    return { error: 'Formato non riconosciuto. Usa 3 cifre (101, 472) o R/N come punto decimale (4R7, R47, 4N7)' };
+}
+
+function decodeIndSmdCode() {
+    const valEl = document.getElementById('ind-smd-val');
+    if (!valEl) return;
+    const code = document.getElementById('ind-smd-input')?.value || '';
+    const baseUnit = parseFloat(document.getElementById('ind-smd-unit')?.value) || 1e-6;
+
+    const res = parseIndSmdCode(code, baseUnit);
+    if (res.error) {
+        setIndBox('ind-smd-val', 'ind-smd-sub', 'Codice non valido', res.error, true);
+        return;
+    }
+
+    const uH = res.henries * 1e6;
+    const tolTxt = res.tolLetter ? `Tolleranza ${res.tolLetter} (${IND_TOL_LETTERS[res.tolLetter]})` : 'Tolleranza non indicata';
+    const unitNote = res.forcedNh ? ' — "N" indica sempre nH' : '';
+    setIndBox('ind-smd-val', 'ind-smd-sub',
+        formatHenries(res.henries),
+        `${Number(uH.toPrecision(4))} uH — ${tolTxt}${unitNote}`,
+        false);
+}
+
+/* Codice colori a 4 bande per induttori assiali (valori in uH, stesso schema EIA dei resistori):
+   L[uH] = (d1·10 + d2) · 10^m
+   Moltiplicatori ammessi: oro 10^-1, argento 10^-2, nero..giallo 10^0..10^4.
+   Tolleranze ammesse: oro ±5%, argento ±10%, nessuna banda ±20%. */
+const IND_COLOR_MULT_EXP = [-2, -1, 0, 1, 2, 3, 4];
+const IND_COLOR_TOL = [5, 10, 20];
+
+// Funzione pura: ritorna { henries, tolPct } oppure { error }
+function calcIndColorValue(d1, d2, multExp, tolPct) {
+    if (!Number.isInteger(d1) || d1 < 1 || d1 > 9) return { error: 'Prima banda non valida (marrone..bianco)' };
+    if (!Number.isInteger(d2) || d2 < 0 || d2 > 9) return { error: 'Seconda banda non valida' };
+    if (!IND_COLOR_MULT_EXP.includes(multExp)) return { error: 'Moltiplicatore non valido' };
+    if (!IND_COLOR_TOL.includes(tolPct)) return { error: 'Tolleranza non valida' };
+    const uH = (d1 * 10 + d2) * Math.pow(10, multExp);
+    return { henries: uH * 1e-6, tolPct };
+}
+
+function decodeIndColorCode() {
+    const valEl = document.getElementById('ind-color-val');
+    if (!valEl) return;
+    const d1 = parseInt(document.getElementById('ind-band1')?.value, 10);
+    const d2 = parseInt(document.getElementById('ind-band2')?.value, 10);
+    const m = parseInt(document.getElementById('ind-band3')?.value, 10);
+    const tol = parseInt(document.getElementById('ind-band4')?.value, 10);
+
+    const res = calcIndColorValue(d1, d2, m, tol);
+    if (res.error) {
+        setIndBox('ind-color-val', 'ind-color-sub', 'Bande non valide', res.error, true);
+        return;
+    }
+
+    const lMin = res.henries * (1 - res.tolPct / 100);
+    const lMax = res.henries * (1 + res.tolPct / 100);
+    const uH = res.henries * 1e6;
+    setIndBox('ind-color-val', 'ind-color-sub',
+        `${formatHenries(res.henries)} ±${res.tolPct}%`,
+        `${Number(uH.toPrecision(3))} uH — range ${formatHenries(lMin)} … ${formatHenries(lMax)}`,
+        false);
+}
+
+/* Funzione pura: serie e parallelo di due induttori SENZA accoppiamento magnetico (M = 0)
+   Serie:     Leq = L1 + L2
+   Parallelo: Leq = (L1 · L2) / (L1 + L2) */
+function calcIndSerParValues(l1, l2) {
+    if (!isFinite(l1) || !isFinite(l2)) return { error: 'Inserisci entrambi i valori L1 e L2' };
+    if (l1 <= 0 || l2 <= 0) return { error: 'L1 e L2 devono essere maggiori di zero' };
+    return { ser: l1 + l2, par: (l1 * l2) / (l1 + l2) };
+}
+
+function calcIndSerPar() {
+    if (!document.getElementById('ind-ser-val') && !document.getElementById('ind-par-val')) return;
+    const l1 = parseFloat(document.getElementById('ind-l1')?.value) * (parseFloat(document.getElementById('ind-l1-unit')?.value) || 1e-6);
+    const l2 = parseFloat(document.getElementById('ind-l2')?.value) * (parseFloat(document.getElementById('ind-l2-unit')?.value) || 1e-6);
+
+    const res = calcIndSerParValues(l1, l2);
+    if (res.error) {
+        setIndBox('ind-ser-val', 'ind-ser-sub', '---', res.error, true);
+        setIndBox('ind-par-val', 'ind-par-sub', '---', res.error, true);
+        return;
+    }
+    setIndBox('ind-ser-val', 'ind-ser-sub', formatHenries(res.ser), 'Leq = L1 + L2 (M = 0)', false);
+    setIndBox('ind-par-val', 'ind-par-sub', formatHenries(res.par), 'Leq = (L1 · L2) / (L1 + L2) (M = 0)', false);
+}
+
+/* Funzione pura: reattanza induttiva ideale XL = 2·π·f·L [Ohm]
+   Valida sotto la frequenza di autorisonanza (SRF); ESR e capacità parassite ignorate. */
+function calcIndReactanceValue(fHz, lH) {
+    if (!isFinite(fHz) || fHz <= 0) return { error: 'La frequenza deve essere maggiore di zero' };
+    if (!isFinite(lH) || lH <= 0) return { error: "L'induttanza deve essere maggiore di zero" };
+    return { xl: 2 * Math.PI * fHz * lH };
+}
+
+function calcIndReactance() {
+    if (!document.getElementById('ind-xl-val')) return;
+    const lH = parseFloat(document.getElementById('ind-xl-l')?.value) * (parseFloat(document.getElementById('ind-xl-lunit')?.value) || 1e-6);
+    const fHz = parseFloat(document.getElementById('ind-xl-f')?.value) * (parseFloat(document.getElementById('ind-xl-funit')?.value) || 1);
+
+    const res = calcIndReactanceValue(fHz, lH);
+    if (res.error) {
+        setIndBox('ind-xl-val', 'ind-xl-sub', '---', res.error, true);
+        return;
+    }
+    // formatOhms scende fino ai mOhm; sotto 1 mOhm si usa la notazione esponenziale
+    const xlTxt = res.xl < 1e-3 ? `${res.xl.toExponential(2)} Ohm` : formatOhms(res.xl);
+    setIndBox('ind-xl-val', 'ind-xl-sub', xlTxt,
+        `XL = 2·π·f·L — L = ${formatHenries(lH)}, f = ${formatHz(fHz)} (modello ideale, sotto la SRF)`,
+        false);
+}
+
+// Entry point della sotto-vista Induttori: ricalcola tutti i blocchi
+function calcInductors() {
+    decodeIndSmdCode();
+    decodeIndColorCode();
+    calcIndSerPar();
+    calcIndReactance();
+}
+
+/* --------------------------------------------------------------------------
    5. LARGHEZZA PISTE PCB (IPC-2221)
    -------------------------------------------------------------------------- */
 function calcPCB() {
@@ -325,4 +501,5 @@ calcNE555();
 calcRegulator();
 calcOhmSuite();
 calcCapInd();
+calcInductors();
 calcPCB();

@@ -663,6 +663,47 @@ select:focus {
 }
 
 /* ==========================================================================
+   SOTTO-SEZIONI & NOTE INFORMATIVE
+   (blocchi multipli dentro una sub-view, es. Induttori nel modulo capind)
+   ========================================================================== */
+
+.sub-section {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.sub-section + .sub-section {
+    padding-top: 20px;
+    border-top: 1px solid var(--border-subtle);
+}
+
+.sub-section-title {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent-primary);
+}
+
+.input-note {
+    font-size: 0.8rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
+    background: var(--bg-input);
+    border: 1px solid var(--border-subtle);
+    border-left: 3px solid var(--accent-primary-soft);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+}
+
+.input-note.amber {
+    border-left-color: var(--accent-amber);
+    background: linear-gradient(90deg, var(--accent-amber-dim), var(--bg-input) 60%);
+}
+
+/* ==========================================================================
    SCHEMATICS & VISUAL GRIDS
    ========================================================================== */
 

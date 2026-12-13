@@ -65,6 +65,7 @@ function openModule(modName) {
     if (modName === 'reg' && typeof calcRegulator === 'function') calcRegulator();
     if (modName === 'ohm' && typeof calcOhmSuite === 'function') calcOhmSuite();
     if (modName === 'capind' && typeof calcCapInd === 'function') calcCapInd();
+    if (modName === 'capind' && typeof calcInductors === 'function') calcInductors();
     if (modName === 'pcb' && typeof calcPCB === 'function') calcPCB();
 }
 
@@ -124,6 +125,15 @@ function switchResSubMode(sub) {
     document.getElementById('subbtn-smd').classList.toggle('active', sub === 'smd');
     document.getElementById('subview-color').classList.toggle('active', sub === 'color');
     document.getElementById('subview-smd').classList.toggle('active', sub === 'smd');
+}
+
+// SOTTO-NAVIGAZIONE CONDENSATORI vs INDUTTORI (modulo capind)
+function switchCapIndSubMode(sub) {
+    document.getElementById('subbtn-cap')?.classList.toggle('active', sub === 'cap');
+    document.getElementById('subbtn-ind')?.classList.toggle('active', sub === 'ind');
+    document.getElementById('subview-cap')?.classList.toggle('active', sub === 'cap');
+    document.getElementById('subview-ind')?.classList.toggle('active', sub === 'ind');
+    if (sub === 'ind' && typeof calcInductors === 'function') calcInductors();
 }
 
 // FORMATTAZIONE VALORI

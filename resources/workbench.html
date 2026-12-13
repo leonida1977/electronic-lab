@@ -299,7 +299,7 @@
                 </div>
                 <div>
                     <h3>Condensatori &amp; Induttori</h3>
-                    <p>Decodifica marcature ceramiche/poliestere (es. 104, 472J) e calcolo capacità equivalente serie/parallelo.</p>
+                    <p>Decodifica codici stampati e marcature SMD, codice colori degli induttori, serie/parallelo di C e L e reattanza XL.</p>
                 </div>
                 <div class="tool-card-footer">
                     <span>Apri strumento</span>
@@ -1376,52 +1376,233 @@
     <!-- MODULO 12: CONDENSATORI & INDUTTORI -->
     <section id="module-capind" class="module-card">
         <div class="card-header">
-            <h2>Condensatori: Codici Stampati &amp; Serie / Parallelo</h2>
+            <h2>Condensatori &amp; Induttori: Codici &amp; Serie / Parallelo</h2>
+            <div class="segmented-control">
+                <button id="subbtn-cap" class="active" onclick="switchCapIndSubMode('cap')">Condensatori</button>
+                <button id="subbtn-ind" onclick="switchCapIndSubMode('ind')">Induttori</button>
+            </div>
         </div>
         <div class="card-body">
-            <div class="telemetry-grid">
-                <div class="telemetry-box highlight">
-                    <span class="telemetry-label">Capacità Decodificata</span>
-                    <span id="cap-code-val" class="telemetry-value">100.00 nF</span>
-                    <span id="cap-code-sub" class="telemetry-sub">---</span>
+            <!-- SOTTO-SEZIONE A: CONDENSATORI -->
+            <div id="subview-cap" class="sub-view active">
+                <div class="telemetry-grid">
+                    <div class="telemetry-box highlight">
+                        <span class="telemetry-label">Capacità Decodificata</span>
+                        <span id="cap-code-val" class="telemetry-value">100.00 nF</span>
+                        <span id="cap-code-sub" class="telemetry-sub">---</span>
+                    </div>
+                    <div class="telemetry-box">
+                        <span class="telemetry-label">C1 + C2 in Parallelo</span>
+                        <span id="ci-par-val" class="telemetry-value neutral">---</span>
+                        <span class="telemetry-sub">Ceq = C1 + C2</span>
+                    </div>
+                    <div class="telemetry-box">
+                        <span class="telemetry-label">C1 + C2 in Serie</span>
+                        <span id="ci-ser-val" class="telemetry-value neutral">---</span>
+                        <span class="telemetry-sub">Ceq = (C1 · C2) / (C1 + C2)</span>
+                    </div>
                 </div>
-                <div class="telemetry-box">
-                    <span class="telemetry-label">C1 + C2 in Parallelo</span>
-                    <span id="ci-par-val" class="telemetry-value neutral">---</span>
-                    <span class="telemetry-sub">Ceq = C1 + C2</span>
-                </div>
-                <div class="telemetry-box">
-                    <span class="telemetry-label">C1 + C2 in Serie</span>
-                    <span id="ci-ser-val" class="telemetry-value neutral">---</span>
-                    <span class="telemetry-sub">Ceq = (C1 · C2) / (C1 + C2)</span>
+                <div class="divider-inputs">
+                    <div class="input-card">
+                        <label>Codice Stampato sul Condensatore</label>
+                        <input type="text" id="cap-code-input" value="104K" maxlength="5" oninput="calcCapInd()">
+                    </div>
+                    <div class="input-card">
+                        <label>Condensatore C1</label>
+                        <div class="input-card-row">
+                            <input type="number" id="ci-v1" value="100" step="any" min="0" oninput="calcCapInd()">
+                            <select id="ci-u1" class="unit-select" onchange="calcCapInd()">
+                                <option value="1e-12">pF</option>
+                                <option value="1e-9" selected>nF</option>
+                                <option value="1e-6">uF</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="input-card">
+                        <label>Condensatore C2</label>
+                        <div class="input-card-row">
+                            <input type="number" id="ci-v2" value="100" step="any" min="0" oninput="calcCapInd()">
+                            <select id="ci-u2" class="unit-select" onchange="calcCapInd()">
+                                <option value="1e-12">pF</option>
+                                <option value="1e-9" selected>nF</option>
+                                <option value="1e-6">uF</option>
+                            </select>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <div class="divider-inputs">
-                <div class="input-card">
-                    <label>Codice Stampato sul Condensatore</label>
-                    <input type="text" id="cap-code-input" value="104K" maxlength="5" oninput="calcCapInd()">
-                </div>
-                <div class="input-card">
-                    <label>Condensatore C1</label>
-                    <div class="input-card-row">
-                        <input type="number" id="ci-v1" value="100" step="any" min="0" oninput="calcCapInd()">
-                        <select id="ci-u1" class="unit-select" onchange="calcCapInd()">
-                            <option value="1e-12">pF</option>
-                            <option value="1e-9" selected>nF</option>
-                            <option value="1e-6">uF</option>
-                        </select>
+
+            <!-- SOTTO-SEZIONE B: INDUTTORI -->
+            <div id="subview-ind" class="sub-view">
+                <!-- BLOCCO A: MARCATURA SMD -->
+                <div class="sub-section">
+                    <h3 class="sub-section-title">Marcatura SMD</h3>
+                    <div class="telemetry-grid">
+                        <div class="telemetry-box highlight">
+                            <span class="telemetry-label">Induttanza Decodificata (SMD)</span>
+                            <span id="ind-smd-val" class="telemetry-value">---</span>
+                            <span id="ind-smd-sub" class="telemetry-sub">---</span>
+                        </div>
                     </div>
-                </div>
-                <div class="input-card">
-                    <label>Condensatore C2</label>
-                    <div class="input-card-row">
-                        <input type="number" id="ci-v2" value="100" step="any" min="0" oninput="calcCapInd()">
-                        <select id="ci-u2" class="unit-select" onchange="calcCapInd()">
-                            <option value="1e-12">pF</option>
-                            <option value="1e-9" selected>nF</option>
-                            <option value="1e-6">uF</option>
-                        </select>
+                    <div class="divider-inputs">
+                        <div class="input-card">
+                            <label for="ind-smd-input">Marcatura stampata sull'induttore</label>
+                            <input type="text" id="ind-smd-input" value="4R7" maxlength="5" oninput="calcInductors()">
+                        </div>
+                        <div class="input-card">
+                            <label for="ind-smd-unit">Unità di base del codice</label>
+                            <select id="ind-smd-unit" class="unit-select" onchange="calcInductors()">
+                                <option value="1e-6" selected>uH</option>
+                                <option value="1e-9">nH</option>
+                            </select>
+                        </div>
                     </div>
+                    <p class="input-note">3 cifre: 2 cifre significative × 10^n (101 = 100). R = punto decimale (4R7 = 4.7; R47 = 0.47). N = punto decimale in nH (4N7 = 4.7 nH). Lettera finale opzionale: tolleranza F/G/J/K/M.</p>
+                </div>
+
+                <!-- BLOCCO B: CODICE COLORI A 4 BANDE -->
+                <div class="sub-section">
+                    <h3 class="sub-section-title">Codice Colori a 4 Bande</h3>
+                    <div class="telemetry-grid">
+                        <div class="telemetry-box highlight">
+                            <span class="telemetry-label">Induttanza da Codice Colori</span>
+                            <span id="ind-color-val" class="telemetry-value">---</span>
+                            <span id="ind-color-sub" class="telemetry-sub">---</span>
+                        </div>
+                    </div>
+                    <div class="divider-inputs">
+                        <div class="input-card">
+                            <label for="ind-band1">1ª banda (1ª cifra)</label>
+                            <select id="ind-band1" onchange="calcInductors()">
+                                <option value="1" selected>Marrone (1)</option>
+                                <option value="2">Rosso (2)</option>
+                                <option value="3">Arancio (3)</option>
+                                <option value="4">Giallo (4)</option>
+                                <option value="5">Verde (5)</option>
+                                <option value="6">Blu (6)</option>
+                                <option value="7">Viola (7)</option>
+                                <option value="8">Grigio (8)</option>
+                                <option value="9">Bianco (9)</option>
+                            </select>
+                        </div>
+                        <div class="input-card">
+                            <label for="ind-band2">2ª banda (2ª cifra)</label>
+                            <select id="ind-band2" onchange="calcInductors()">
+                                <option value="0" selected>Nero (0)</option>
+                                <option value="1">Marrone (1)</option>
+                                <option value="2">Rosso (2)</option>
+                                <option value="3">Arancio (3)</option>
+                                <option value="4">Giallo (4)</option>
+                                <option value="5">Verde (5)</option>
+                                <option value="6">Blu (6)</option>
+                                <option value="7">Viola (7)</option>
+                                <option value="8">Grigio (8)</option>
+                                <option value="9">Bianco (9)</option>
+                            </select>
+                        </div>
+                        <div class="input-card">
+                            <label for="ind-band3">3ª banda (moltiplicatore)</label>
+                            <select id="ind-band3" onchange="calcInductors()">
+                                <option value="-2">Argento (×0.01)</option>
+                                <option value="-1">Oro (×0.1)</option>
+                                <option value="0">Nero (×1)</option>
+                                <option value="1">Marrone (×10)</option>
+                                <option value="2" selected>Rosso (×100)</option>
+                                <option value="3">Arancio (×1000)</option>
+                                <option value="4">Giallo (×10000)</option>
+                            </select>
+                        </div>
+                        <div class="input-card">
+                            <label for="ind-band4">4ª banda (tolleranza)</label>
+                            <select id="ind-band4" onchange="calcInductors()">
+                                <option value="5">Oro (±5%)</option>
+                                <option value="10" selected>Argento (±10%)</option>
+                                <option value="20">Nessuna banda (±20%)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <p class="input-note">Valore in uH, schema EIA a 4 bande come per i resistori. Il codice militare (banda argento larga iniziale) non è supportato.</p>
+                </div>
+
+                <!-- BLOCCO C: SERIE E PARALLELO -->
+                <div class="sub-section">
+                    <h3 class="sub-section-title">Serie e Parallelo</h3>
+                    <div class="telemetry-grid">
+                        <div class="telemetry-box">
+                            <span class="telemetry-label">L1 + L2 in Serie</span>
+                            <span id="ind-ser-val" class="telemetry-value neutral">---</span>
+                            <span id="ind-ser-sub" class="telemetry-sub">---</span>
+                        </div>
+                        <div class="telemetry-box">
+                            <span class="telemetry-label">L1 + L2 in Parallelo</span>
+                            <span id="ind-par-val" class="telemetry-value neutral">---</span>
+                            <span id="ind-par-sub" class="telemetry-sub">---</span>
+                        </div>
+                    </div>
+                    <div class="divider-inputs">
+                        <div class="input-card">
+                            <label for="ind-l1">Induttore L1</label>
+                            <div class="input-card-row">
+                                <input type="number" id="ind-l1" value="10" step="any" min="0" oninput="calcInductors()">
+                                <select id="ind-l1-unit" class="unit-select" aria-label="Unità di L1" onchange="calcInductors()">
+                                    <option value="1e-9">nH</option>
+                                    <option value="1e-6" selected>uH</option>
+                                    <option value="1e-3">mH</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="input-card">
+                            <label for="ind-l2">Induttore L2</label>
+                            <div class="input-card-row">
+                                <input type="number" id="ind-l2" value="22" step="any" min="0" oninput="calcInductors()">
+                                <select id="ind-l2-unit" class="unit-select" aria-label="Unità di L2" onchange="calcInductors()">
+                                    <option value="1e-9">nH</option>
+                                    <option value="1e-6" selected>uH</option>
+                                    <option value="1e-3">mH</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="input-note amber">Accoppiamento magnetico (mutua induttanza M) ignorato: valido per induttori distanti o schermati. Con accoppiamento: serie = L1 + L2 ± 2M.</p>
+                </div>
+
+                <!-- BLOCCO D: REATTANZA INDUTTIVA -->
+                <div class="sub-section">
+                    <h3 class="sub-section-title">Reattanza Induttiva</h3>
+                    <div class="telemetry-grid">
+                        <div class="telemetry-box highlight">
+                            <span class="telemetry-label">Reattanza Induttiva XL</span>
+                            <span id="ind-xl-val" class="telemetry-value">---</span>
+                            <span id="ind-xl-sub" class="telemetry-sub">---</span>
+                        </div>
+                    </div>
+                    <div class="divider-inputs">
+                        <div class="input-card">
+                            <label for="ind-xl-l">Induttanza L</label>
+                            <div class="input-card-row">
+                                <input type="number" id="ind-xl-l" value="10" step="any" min="0" oninput="calcInductors()">
+                                <select id="ind-xl-lunit" class="unit-select" aria-label="Unità di L" onchange="calcInductors()">
+                                    <option value="1e-9">nH</option>
+                                    <option value="1e-6" selected>uH</option>
+                                    <option value="1e-3">mH</option>
+                                    <option value="1">H</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="input-card">
+                            <label for="ind-xl-f">Frequenza f</label>
+                            <div class="input-card-row">
+                                <input type="number" id="ind-xl-f" value="1" step="any" min="0" oninput="calcInductors()">
+                                <select id="ind-xl-funit" class="unit-select" aria-label="Unità di f" onchange="calcInductors()">
+                                    <option value="1">Hz</option>
+                                    <option value="1e3">kHz</option>
+                                    <option value="1e6" selected>MHz</option>
+                                    <option value="1e9">GHz</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="input-note">XL = 2·π·f·L. Modello ideale: vale sotto la frequenza di autorisonanza (SRF); ESR e capacità parassite non considerate.</p>
                 </div>
             </div>
         </div>
