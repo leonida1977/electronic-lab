@@ -84,7 +84,7 @@ function calcParallel() {
     } else if (totalG >= 1e-3) {
         condEl.textContent = `${(totalG * 1e3).toFixed(3)} mS`;
     } else {
-        condEl.textContent = `${(totalG * 1e6).toFixed(2)} uS`;
+        condEl.textContent = `${(totalG * 1e6).toFixed(2)} µS`;
     }
 
     countEl.textContent = `${validCount} rami attivi`;
@@ -424,29 +424,51 @@ function calcColorCode() {
 
     document.getElementById('cc-nominal').textContent = formatOhms(ohms);
     document.getElementById('cc-exact').textContent = `${formatNumber(ohms, 4)} Ohm`;
-    document.getElementById('cc-tolerance').textContent = `+/- ${tol}%`;
+    document.getElementById('cc-tolerance').textContent = `±${tol}%`;
     document.getElementById('cc-range').textContent = `Min: ${formatOhms(minOhms)} | Max: ${formatOhms(maxOhms)}`;
-    document.getElementById('cc-badge').textContent = `${formatOhms(ohms)} +/- ${tol}%`;
+    document.getElementById('cc-badge').textContent = `${formatOhms(ohms)} ±${tol}%`;
 
     drawAxialResistor();
+}
+
+/* --------------------------------------------------------------------------
+   COMPONENTE ASSIALE A BANDE (condiviso resistenze / induttori)
+   Le bande sono <rect class="cc-band" data-band="N"> persistenti: i cambi di
+   colore aggiornano solo style.fill (proprietà animabile con transition).
+   Una banda con colore null diventa trasparente (si vede il corpo).
+   -------------------------------------------------------------------------- */
+function setAxialBandColors(svg, colors) {
+    if (!svg) return;
+    svg.querySelectorAll('.cc-band').forEach(rect => {
+        const idx = parseInt(rect.dataset.band, 10);
+        const hex = colors[idx] || null;
+        rect.style.fill = hex || 'transparent';
+        rect.classList.toggle('cc-band-empty', !hex);
+    });
+}
+
+// Corpo e bande del resistore: ricreati solo quando cambia il numero di bande (4 <-> 5)
+function buildAxialResistor(svg) {
+    const xPositions = bandCount === 4 ? [155, 190, 225, 295] : [145, 175, 205, 235, 300];
+    const bandsSvg = xPositions.map((x, idx) =>
+        `<rect class="cc-band" data-band="${idx}" x="${x}" y="34" width="14" height="52"/>`
+    ).join('');
+
+    svg.innerHTML = `
+        <line class="cc-lead" x1="20" y1="60" x2="115" y2="60"/>
+        <line class="cc-lead" x1="345" y1="60" x2="440" y2="60"/>
+        <rect x="115" y="34" width="230" height="52" rx="14" fill="#d6b88d" stroke="#856840" stroke-width="2"/>
+        ${bandsSvg}
+    `;
+    svg.dataset.bandCount = String(bandCount);
 }
 
 function drawAxialResistor() {
     const svg = document.getElementById('resistor-axial-svg');
     if (!svg) return;
 
-    const xPositions = bandCount === 4 ? [155, 190, 225, 295] : [145, 175, 205, 235, 300];
-    const bandsSvg = selectedBands.map((cIdx, idx) => {
-        const x = xPositions[idx];
-        return `<rect x="${x}" y="34" width="14" height="52" fill="${COLOR_CODES[cIdx].hex}"/>`;
-    }).join('');
-
-    svg.innerHTML = `
-        <line x1="20" y1="60" x2="115" y2="60" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
-        <line x1="345" y1="60" x2="440" y2="60" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
-        <rect x="115" y="34" width="230" height="52" rx="14" fill="#d6b88d" stroke="#856840" stroke-width="2"/>
-        ${bandsSvg}
-    `;
+    if (svg.dataset.bandCount !== String(bandCount)) buildAxialResistor(svg);
+    setAxialBandColors(svg, selectedBands.map(cIdx => COLOR_CODES[cIdx].hex));
 }
 
 // DECODIFICA SMD
@@ -705,7 +727,7 @@ function calcRLC() {
     const wc = 2 * Math.PI * fc;
     const period = 1 / fc;
     f0El.textContent = formatHz(fc);
-    w0El.textContent = `wc = ${wc.toFixed(1)} rad/s | T = ${(period * 1e6).toFixed(1)} us`;
+    w0El.textContent = `wc = ${wc.toFixed(1)} rad/s | T = ${(period * 1e6).toFixed(1)} µs`;
 
     const typeName = rlcFilterType === 'LP' ? 'Passa Basso' : (rlcFilterType === 'HP' ? 'Passa Alto' : 'Passa Banda');
     const orderTxt = (rlcTopology === 'RC' || rlcTopology === 'RL') ? '1° Ordine' : '2° Ordine';
@@ -716,7 +738,7 @@ function calcRLC() {
         const tau = r * c;
         document.getElementById('rlc-f0-label').textContent = 'Frequenza di Taglio (-3 dB)';
         document.getElementById('rlc-mid-label').textContent = 'Costante di Tempo (tau = R·C)';
-        midEl.textContent = `tau = ${(tau * 1e6).toFixed(2)} us`;
+        midEl.textContent = `tau = ${(tau * 1e6).toFixed(2)} µs`;
         dampEl.textContent = 'Carica 63.2% in 1 tau | 99.3% in 5 tau';
         bwEl.textContent = `Xc = R = ${formatOhms(r)}`;
         z0El.textContent = 'Attenuazione: -20 dB/decade (-6 dB/ottava)';
@@ -725,7 +747,7 @@ function calcRLC() {
         const tau = l / r;
         document.getElementById('rlc-f0-label').textContent = 'Frequenza di Taglio (-3 dB)';
         document.getElementById('rlc-mid-label').textContent = 'Costante di Tempo (tau = L/R)';
-        midEl.textContent = `tau = ${(tau * 1e6).toFixed(2)} us`;
+        midEl.textContent = `tau = ${(tau * 1e6).toFixed(2)} µs`;
         dampEl.textContent = 'Transitorio 63.2% in 1 tau | 99.3% in 5 tau';
         bwEl.textContent = `XL = R = ${formatOhms(r)}`;
         z0El.textContent = 'Attenuazione: -20 dB/decade (-6 dB/ottava)';
@@ -841,7 +863,7 @@ function drawScopeSvg(fc, r, l, c) {
 
     const periodUs = fsig > 0 ? (1e6 / fsig) : 0;
     document.getElementById('sim-in-stats').textContent = `${vp.toFixed(3)} Vp | ${(vp / Math.SQRT2).toFixed(3)} Vrms`;
-    document.getElementById('sim-period-sub').textContent = `Periodo T = ${periodUs.toFixed(1)} us | 3 cicli visualizzati`;
+    document.getElementById('sim-period-sub').textContent = `Periodo T = ${periodUs.toFixed(1)} µs | 3 cicli visualizzati`;
 
     const w = 840, h = 230;
     const midY = h / 2;
