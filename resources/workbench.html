@@ -41,52 +41,52 @@
 
         <div class="tools-grid">
             <!-- CARD 1: PARALLELO -->
-            <div class="tool-card" onclick="openModule('parallel')">
-                <div class="tool-card-top">
-                    <div class="tool-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <button type="button" class="tool-card" onclick="openModule('parallel')">
+                <span class="tool-card-top">
+                    <span class="tool-icon">
+                        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M4 7h2M18 7h2M6 4h12v6H6z"/>
                             <path d="M4 17h2M18 17h2M6 14h12v6H6z"/>
                             <path d="M4 7v10M20 7v10M2 12h2M20 12h2"/>
                         </svg>
-                    </div>
+                    </span>
                     <span class="tool-tag">PASSIVI</span>
-                </div>
-                <div>
-                    <h3>Resistenza in Parallelo</h3>
-                    <p>Calcolo della resistenza equivalente (Req) su rami multipli, conduttanza totale e solver inverso per raggiungere un valore target.</p>
-                </div>
-                <div class="tool-card-footer">
+                </span>
+                <span class="tool-card-text">
+                    <span class="tool-card-title">Resistenza in Parallelo</span>
+                    <span class="tool-card-desc">Calcolo della resistenza equivalente (Req) su rami multipli, conduttanza totale e solver inverso per raggiungere un valore target.</span>
+                </span>
+                <span class="tool-card-footer">
                     <span>Apri strumento</span>
-                    <span class="tool-arrow">→</span>
-                </div>
-            </div>
+                    <span class="tool-arrow" aria-hidden="true">→</span>
+                </span>
+            </button>
 
             <!-- CARD 2: PARTITORE -->
-            <div class="tool-card" onclick="openModule('divider')">
-                <div class="tool-card-top">
-                    <div class="tool-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <button type="button" class="tool-card" onclick="openModule('divider')">
+                <span class="tool-card-top">
+                    <span class="tool-icon">
+                        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M12 2v3M9 5h6v5H9zM12 10v4M12 12h7M9 14h6v5H9zM12 19v3"/>
                         </svg>
-                    </div>
+                    </span>
                     <span class="tool-tag">PASSIVI</span>
-                </div>
-                <div>
-                    <h3>Partitore Resistivo</h3>
-                    <p>Dimensionamento della tensione di uscita (Vout), analisi worst-case delle tolleranze (R1/R2), attenuazione in dB e schema IEC.</p>
-                </div>
-                <div class="tool-card-footer">
+                </span>
+                <span class="tool-card-text">
+                    <span class="tool-card-title">Partitore Resistivo</span>
+                    <span class="tool-card-desc">Dimensionamento della tensione di uscita (Vout), analisi worst-case delle tolleranze (R1/R2), attenuazione in dB e schema IEC.</span>
+                </span>
+                <span class="tool-card-footer">
                     <span>Apri strumento</span>
-                    <span class="tool-arrow">→</span>
-                </div>
-            </div>
+                    <span class="tool-arrow" aria-hidden="true">→</span>
+                </span>
+            </button>
 
             <!-- CARD 3: CODICE RESISTENZE -->
-            <div class="tool-card" onclick="openModule('rescode')">
-                <div class="tool-card-top">
-                    <div class="tool-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <button type="button" class="tool-card" onclick="openModule('rescode')">
+                <span class="tool-card-top">
+                    <span class="tool-icon">
+                        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <rect x="4" y="7" width="16" height="10" rx="2"/>
                             <line x1="2" y1="12" x2="4" y2="12"/>
                             <line x1="20" y1="12" x2="22" y2="12"/>
@@ -94,48 +94,48 @@
                             <line x1="12" y1="7" x2="12" y2="17"/>
                             <line x1="16" y1="7" x2="16" y2="17"/>
                         </svg>
-                    </div>
+                    </span>
                     <span class="tool-tag">PASSIVI</span>
-                </div>
-                <div>
-                    <h3>Codice Resistenze</h3>
-                    <p>Decodifica interattiva a 4 e 5 bande per resistori assiali THT e lettore marcature chip SMD (3/4 cifre, notazione R ed EIA-96).</p>
-                </div>
-                <div class="tool-card-footer">
+                </span>
+                <span class="tool-card-text">
+                    <span class="tool-card-title">Codice Resistenze</span>
+                    <span class="tool-card-desc">Decodifica interattiva a 4 e 5 bande per resistori assiali THT e lettore marcature chip SMD (3/4 cifre, notazione R ed EIA-96).</span>
+                </span>
+                <span class="tool-card-footer">
                     <span>Apri strumento</span>
-                    <span class="tool-arrow">→</span>
-                </div>
-            </div>
+                    <span class="tool-arrow" aria-hidden="true">→</span>
+                </span>
+            </button>
 
             <!-- CARD 4: RICERCA BJT -->
-            <div class="tool-card" onclick="openModule('bjt')">
-                <div class="tool-card-top">
-                    <div class="tool-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <button type="button" class="tool-card" onclick="openModule('bjt')">
+                <span class="tool-card-top">
+                    <span class="tool-icon">
+                        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <circle cx="12" cy="12" r="9"/>
                             <line x1="9" y1="8" x2="9" y2="16"/>
                             <line x1="5" y1="12" x2="9" y2="12"/>
                             <line x1="9" y1="10" x2="15" y2="7"/>
                             <line x1="9" y1="14" x2="15" y2="17"/>
                         </svg>
-                    </div>
+                    </span>
                     <span class="tool-tag">DISCRETI</span>
-                </div>
-                <div>
-                    <h3>Ricerca BJT</h3>
-                    <p>Database parametrico di transistor bipolari NPN/PNP con filtri per VCEO, corrente IC, guadagno hFE, package e pinout.</p>
-                </div>
-                <div class="tool-card-footer">
+                </span>
+                <span class="tool-card-text">
+                    <span class="tool-card-title">Ricerca BJT</span>
+                    <span class="tool-card-desc">Database parametrico di transistor bipolari NPN/PNP con filtri per VCEO, corrente IC, guadagno hFE, package e pinout.</span>
+                </span>
+                <span class="tool-card-footer">
                     <span>Apri strumento</span>
-                    <span class="tool-arrow">→</span>
-                </div>
-            </div>
+                    <span class="tool-arrow" aria-hidden="true">→</span>
+                </span>
+            </button>
 
             <!-- CARD 5: RICERCA MOSFET -->
-            <div class="tool-card" onclick="openModule('mosfet')">
-                <div class="tool-card-top">
-                    <div class="tool-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <button type="button" class="tool-card" onclick="openModule('mosfet')">
+                <span class="tool-card-top">
+                    <span class="tool-icon">
+                        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <circle cx="12" cy="12" r="9"/>
                             <line x1="8" y1="8" x2="8" y2="16"/>
                             <line x1="5" y1="15" x2="8" y2="15"/>
@@ -145,66 +145,66 @@
                             <line x1="11" y1="9" x2="16" y2="9"/>
                             <line x1="11" y1="16" x2="16" y2="16"/>
                         </svg>
-                    </div>
+                    </span>
                     <span class="tool-tag">DISCRETI</span>
-                </div>
-                <div>
-                    <h3>Ricerca MOSFET</h3>
-                    <p>Selezione MOSFET N-Channel e P-Channel con filtri per VDS, ID, RDS(on), soglia Logic-Level (3.3V/5V) e carica di Gate.</p>
-                </div>
-                <div class="tool-card-footer">
+                </span>
+                <span class="tool-card-text">
+                    <span class="tool-card-title">Ricerca MOSFET</span>
+                    <span class="tool-card-desc">Selezione MOSFET N-Channel e P-Channel con filtri per VDS, ID, RDS(on), soglia Logic-Level (3.3V/5V) e carica di Gate.</span>
+                </span>
+                <span class="tool-card-footer">
                     <span>Apri strumento</span>
-                    <span class="tool-arrow">→</span>
-                </div>
-            </div>
+                    <span class="tool-arrow" aria-hidden="true">→</span>
+                </span>
+            </button>
 
             <!-- CARD 6: CIRCUITI LOGICI -->
-            <div class="tool-card" onclick="openModule('logic')">
-                <div class="tool-card-top">
-                    <div class="tool-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <button type="button" class="tool-card" onclick="openModule('logic')">
+                <span class="tool-card-top">
+                    <span class="tool-icon">
+                        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M3 8h4M3 16h4M17 12h4"/>
                             <path d="M7 6h5a6 6 0 0 1 0 12H7V6z"/>
                         </svg>
-                    </div>
+                    </span>
                     <span class="tool-tag">DIGITALE</span>
-                </div>
-                <div>
-                    <h3>Ricerca Circuiti Logici</h3>
-                    <p>Ricerca integrati logici (serie 74HC, 74HCT, 74LVC, CD4000) per funzione booleana, Schmitt Trigger, tabella di verità e pinout.</p>
-                </div>
-                <div class="tool-card-footer">
+                </span>
+                <span class="tool-card-text">
+                    <span class="tool-card-title">Ricerca Circuiti Logici</span>
+                    <span class="tool-card-desc">Ricerca integrati logici (serie 74HC, 74HCT, 74LVC, CD4000) per funzione booleana, Schmitt Trigger, tabella di verità e pinout.</span>
+                </span>
+                <span class="tool-card-footer">
                     <span>Apri strumento</span>
-                    <span class="tool-arrow">→</span>
-                </div>
-            </div>
+                    <span class="tool-arrow" aria-hidden="true">→</span>
+                </span>
+            </button>
 
             <!-- CARD 7: FILTRI PASSIVI (RC, RL, LC, RLC) -->
-            <div class="tool-card" onclick="openModule('rlc')">
-                <div class="tool-card-top">
-                    <div class="tool-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <button type="button" class="tool-card" onclick="openModule('rlc')">
+                <span class="tool-card-top">
+                    <span class="tool-icon">
+                        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M2 16c3 0 5-9 8-9s4 9 7 9h5"/>
                             <line x1="2" y1="19" x2="22" y2="19" stroke-dasharray="2 2"/>
                         </svg>
-                    </div>
+                    </span>
                     <span class="tool-tag">FILTRI</span>
-                </div>
-                <div>
-                    <h3>Filtri Passivi RC / RLC</h3>
-                    <p>Analisi di filtri del 1° ordine (RC, RL) e del 2° ordine (LC, RLC) con Bode, schema circuitale e simulazione forme d'onda in uscita.</p>
-                </div>
-                <div class="tool-card-footer">
+                </span>
+                <span class="tool-card-text">
+                    <span class="tool-card-title">Filtri Passivi RC / RLC</span>
+                    <span class="tool-card-desc">Analisi di filtri del 1° ordine (RC, RL) e del 2° ordine (LC, RLC) con Bode, schema circuitale e simulazione forme d'onda in uscita.</span>
+                </span>
+                <span class="tool-card-footer">
                     <span>Apri strumento</span>
-                    <span class="tool-arrow">→</span>
-                </div>
-            </div>
+                    <span class="tool-arrow" aria-hidden="true">→</span>
+                </span>
+            </button>
 
             <!-- CARD 8: RESISTENZA SERIE LED -->
-            <div class="tool-card" onclick="openModule('led')">
-                <div class="tool-card-top">
-                    <div class="tool-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <button type="button" class="tool-card" onclick="openModule('led')">
+                <span class="tool-card-top">
+                    <span class="tool-icon">
+                        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <polygon points="7 6 7 18 16 12"/>
                             <line x1="2" y1="12" x2="7" y2="12"/>
                             <line x1="16" y1="6" x2="16" y2="18"/>
@@ -212,120 +212,120 @@
                             <path d="M12 6l3-3M13 3h2v2"/>
                             <path d="M18 9l3-3M19 6h2v2"/>
                         </svg>
-                    </div>
+                    </span>
                     <span class="tool-tag">OPTO</span>
-                </div>
-                <div>
-                    <h3>Resistenza Serie LED</h3>
-                    <p>Calcolo del resistore di limitazione (esatto e serie E24), potenza dissipata, simulazione luminosità e ricerca LED per Part Number.</p>
-                </div>
-                <div class="tool-card-footer">
+                </span>
+                <span class="tool-card-text">
+                    <span class="tool-card-title">Resistenza Serie LED</span>
+                    <span class="tool-card-desc">Calcolo del resistore di limitazione (esatto e serie E24), potenza dissipata, simulazione luminosità e ricerca LED per Part Number.</span>
+                </span>
+                <span class="tool-card-footer">
                     <span>Apri strumento</span>
-                    <span class="tool-arrow">→</span>
-                </div>
-            </div>
+                    <span class="tool-arrow" aria-hidden="true">→</span>
+                </span>
+            </button>
 
             <!-- CARD 9: TIMER NE555 -->
-            <div class="tool-card" onclick="openModule('ne555')">
-                <div class="tool-card-top">
-                    <div class="tool-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <button type="button" class="tool-card" onclick="openModule('ne555')">
+                <span class="tool-card-top">
+                    <span class="tool-icon">
+                        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M3 17h4V7h6v10h4V7h4"/>
                         </svg>
-                    </div>
+                    </span>
                     <span class="tool-tag">TIMER</span>
-                </div>
-                <div>
-                    <h3>Timer &amp; Oscillatore NE555</h3>
-                    <p>Calcolo configurazione Astabile e Monostabile, frequenza, duty cycle, tempi TH/TL e forma d'onda sul Pin 3.</p>
-                </div>
-                <div class="tool-card-footer">
+                </span>
+                <span class="tool-card-text">
+                    <span class="tool-card-title">Timer &amp; Oscillatore NE555</span>
+                    <span class="tool-card-desc">Calcolo configurazione Astabile e Monostabile, frequenza, duty cycle, tempi TH/TL e forma d'onda sul Pin 3.</span>
+                </span>
+                <span class="tool-card-footer">
                     <span>Apri strumento</span>
-                    <span class="tool-arrow">→</span>
-                </div>
-            </div>
+                    <span class="tool-arrow" aria-hidden="true">→</span>
+                </span>
+            </button>
 
             <!-- CARD 10: REGOLATORI LINEARI -->
-            <div class="tool-card" onclick="openModule('reg')">
-                <div class="tool-card-top">
-                    <div class="tool-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <button type="button" class="tool-card" onclick="openModule('reg')">
+                <span class="tool-card-top">
+                    <span class="tool-icon">
+                        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <rect x="4" y="5" width="16" height="10" rx="2"/>
                             <path d="M8 15v5M12 15v5M16 15v5"/>
                         </svg>
-                    </div>
+                    </span>
                     <span class="tool-tag">ALIMENTAZIONE</span>
-                </div>
-                <div>
-                    <h3>Regolatori Lineari</h3>
-                    <p>Dimensionamento partitore Vout, verifica dropout, potenza dissipata e stima della temperatura di giunzione.</p>
-                </div>
-                <div class="tool-card-footer">
+                </span>
+                <span class="tool-card-text">
+                    <span class="tool-card-title">Regolatori Lineari</span>
+                    <span class="tool-card-desc">Dimensionamento partitore Vout, verifica dropout, potenza dissipata e stima della temperatura di giunzione.</span>
+                </span>
+                <span class="tool-card-footer">
                     <span>Apri strumento</span>
-                    <span class="tool-arrow">→</span>
-                </div>
-            </div>
+                    <span class="tool-arrow" aria-hidden="true">→</span>
+                </span>
+            </button>
 
             <!-- CARD 11: LEGGE DI OHM & E-SERIES -->
-            <div class="tool-card" onclick="openModule('ohm')">
-                <div class="tool-card-top">
-                    <div class="tool-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <button type="button" class="tool-card" onclick="openModule('ohm')">
+                <span class="tool-card-top">
+                    <span class="tool-icon">
+                        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <circle cx="12" cy="12" r="9"/>
                             <path d="M9 16h2v-2a3 3 0 1 1 2 0v2h2"/>
                         </svg>
-                    </div>
+                    </span>
                     <span class="tool-tag">FONDAMENTALI</span>
-                </div>
-                <div>
-                    <h3>Legge di Ohm &amp; Serie E</h3>
-                    <p>Calcolo rapido V, I, R, P da 2 grandezze e ricerca immediata del valore commerciale E12 / E24 / E96.</p>
-                </div>
-                <div class="tool-card-footer">
+                </span>
+                <span class="tool-card-text">
+                    <span class="tool-card-title">Legge di Ohm &amp; Serie E</span>
+                    <span class="tool-card-desc">Calcolo rapido V, I, R, P da 2 grandezze e ricerca immediata del valore commerciale E12 / E24 / E96.</span>
+                </span>
+                <span class="tool-card-footer">
                     <span>Apri strumento</span>
-                    <span class="tool-arrow">→</span>
-                </div>
-            </div>
+                    <span class="tool-arrow" aria-hidden="true">→</span>
+                </span>
+            </button>
 
             <!-- CARD 12: CONDENSATORI & INDUTTORI -->
-            <div class="tool-card" onclick="openModule('capind')">
-                <div class="tool-card-top">
-                    <div class="tool-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <button type="button" class="tool-card" onclick="openModule('capind')">
+                <span class="tool-card-top">
+                    <span class="tool-icon">
+                        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M3 12h7M14 12h7M10 6v12M14 6v12"/>
                         </svg>
-                    </div>
+                    </span>
                     <span class="tool-tag">PASSIVI</span>
-                </div>
-                <div>
-                    <h3>Condensatori &amp; Induttori</h3>
-                    <p>Decodifica codici stampati e marcature SMD, codice colori degli induttori, serie/parallelo di C e L e reattanza XL.</p>
-                </div>
-                <div class="tool-card-footer">
+                </span>
+                <span class="tool-card-text">
+                    <span class="tool-card-title">Condensatori &amp; Induttori</span>
+                    <span class="tool-card-desc">Decodifica codici stampati e marcature SMD, codice colori degli induttori, serie/parallelo di C e L e reattanza XL.</span>
+                </span>
+                <span class="tool-card-footer">
                     <span>Apri strumento</span>
-                    <span class="tool-arrow">→</span>
-                </div>
-            </div>
+                    <span class="tool-arrow" aria-hidden="true">→</span>
+                </span>
+            </button>
 
             <!-- CARD 13: LARGHEZZA PISTE PCB -->
-            <div class="tool-card" onclick="openModule('pcb')">
-                <div class="tool-card-top">
-                    <div class="tool-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <button type="button" class="tool-card" onclick="openModule('pcb')">
+                <span class="tool-card-top">
+                    <span class="tool-icon">
+                        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M4 6h6l4 6h6M4 18h8l3-4h5"/>
                         </svg>
-                    </div>
+                    </span>
                     <span class="tool-tag">PCB</span>
-                </div>
-                <div>
-                    <h3>Larghezza Piste PCB</h3>
-                    <p>Calcolo tracce in mm e mil per layer esterni/interni in base a corrente, rame oz e sovratemperatura ΔT (IPC-2221).</p>
-                </div>
-                <div class="tool-card-footer">
+                </span>
+                <span class="tool-card-text">
+                    <span class="tool-card-title">Larghezza Piste PCB</span>
+                    <span class="tool-card-desc">Calcolo tracce in mm e mil per layer esterni/interni in base a corrente, rame oz e sovratemperatura ΔT (IPC-2221).</span>
+                </span>
+                <span class="tool-card-footer">
                     <span>Apri strumento</span>
-                    <span class="tool-arrow">→</span>
-                </div>
-            </div>
+                    <span class="tool-arrow" aria-hidden="true">→</span>
+                </span>
+            </button>
         </div>
     </div>
 
@@ -345,7 +345,7 @@
                 </div>
                 <div class="telemetry-box">
                     <span class="telemetry-label">Conduttanza Totale (Geq)</span>
-                    <span class="telemetry-value neutral" id="par-cond">33.33 uS</span>
+                    <span class="telemetry-value neutral" id="par-cond">33.33 µS</span>
                     <span class="telemetry-sub" id="par-branches-count">2 rami attivi</span>
                 </div>
             </div>
@@ -540,7 +540,7 @@
                     </div>
                     <div class="telemetry-box">
                         <span class="telemetry-label">Tolleranza e Range Ammesso</span>
-                        <span class="telemetry-value neutral" id="cc-tolerance">+/- 5%</span>
+                        <span class="telemetry-value neutral" id="cc-tolerance">±5%</span>
                         <span class="telemetry-sub" id="cc-range">Min: 28.500 kOhm | Max: 31.500 kOhm</span>
                     </div>
                 </div>
@@ -549,11 +549,11 @@
 
                 <div class="schematic-wrapper">
                     <div class="schematic-header">
-                        <span>Anteprima Componente Assiale</span>
-                        <span class="schematic-badge" id="cc-badge">30.000 kOhm +/- 5%</span>
+                        <span>Anteprima Resistore Assiale</span>
+                        <span class="schematic-badge" id="cc-badge">30.000 kOhm ±5%</span>
                     </div>
                     <div class="schematic-canvas">
-                        <svg id="resistor-axial-svg" width="460" height="120" viewBox="0 0 460 120"></svg>
+                        <svg id="resistor-axial-svg" width="460" height="120" viewBox="0 0 460 120" role="img" aria-label="Anteprima resistore assiale con codice colori a bande"></svg>
                     </div>
                 </div>
             </div>
@@ -920,11 +920,11 @@
                 <div class="telemetry-box highlight">
                     <span class="telemetry-label" id="rlc-f0-label">Frequenza di Taglio (-3 dB)</span>
                     <span class="telemetry-value" id="rlc-f0-val">1.592 kHz</span>
-                    <span class="telemetry-sub" id="rlc-w0-sub">wc = 10000.0 rad/s | T = 628.3 us</span>
+                    <span class="telemetry-sub" id="rlc-w0-sub">wc = 10000.0 rad/s | T = 628.3 µs</span>
                 </div>
                 <div class="telemetry-box">
                     <span class="telemetry-label" id="rlc-mid-label">Costante di Tempo (tau)</span>
-                    <span class="telemetry-value neutral" id="rlc-q-val">tau = 100.0 us</span>
+                    <span class="telemetry-value neutral" id="rlc-q-val">tau = 100.0 µs</span>
                     <span class="telemetry-sub" id="rlc-damping-sub">Carica 63.2% in 1 tau | 99.3% in 5 tau</span>
                 </div>
                 <div class="telemetry-box">
@@ -954,7 +954,7 @@
                         <input type="number" id="rlc-l" value="10" step="any" min="0" oninput="calcRLC()">
                         <select id="rlc-ul" class="unit-select" onchange="calcRLC()">
                             <option value="1e-9">nH</option>
-                            <option value="1e-6">uH</option>
+                            <option value="1e-6">µH</option>
                             <option value="1e-3" selected>mH</option>
                             <option value="1">H</option>
                         </select>
@@ -968,7 +968,7 @@
                         <select id="rlc-uc" class="unit-select" onchange="calcRLC()">
                             <option value="1e-12">pF</option>
                             <option value="1e-9">nF</option>
-                            <option value="1e-6" selected>uF</option>
+                            <option value="1e-6" selected>µF</option>
                             <option value="1e-3">mF</option>
                         </select>
                     </div>
@@ -1050,7 +1050,7 @@
                     <div class="telemetry-box">
                         <span class="telemetry-label">Ingresso Vin (Picco / RMS)</span>
                         <span class="telemetry-value neutral" id="sim-in-stats" style="font-size:1.15rem; color:#38bdf8;">5.000 Vp | 3.536 Vrms</span>
-                        <span class="telemetry-sub" id="sim-period-sub">Periodo T = 628.1 us | 3 cicli visualizzati</span>
+                        <span class="telemetry-sub" id="sim-period-sub">Periodo T = 628.1 µs | 3 cicli visualizzati</span>
                     </div>
                     <div class="telemetry-box highlight">
                         <span class="telemetry-label">Uscita Filtrata Vout (Picco / RMS)</span>
@@ -1254,7 +1254,7 @@
                         <select id="ne555-uc" class="unit-select" onchange="calcNE555()">
                             <option value="1e-12">pF</option>
                             <option value="1e-9">nF</option>
-                            <option value="1e-6" selected>uF</option>
+                            <option value="1e-6" selected>µF</option>
                         </select>
                     </div>
                 </div>
@@ -1414,7 +1414,7 @@
                             <select id="ci-u1" class="unit-select" onchange="calcCapInd()">
                                 <option value="1e-12">pF</option>
                                 <option value="1e-9" selected>nF</option>
-                                <option value="1e-6">uF</option>
+                                <option value="1e-6">µF</option>
                             </select>
                         </div>
                     </div>
@@ -1425,7 +1425,7 @@
                             <select id="ci-u2" class="unit-select" onchange="calcCapInd()">
                                 <option value="1e-12">pF</option>
                                 <option value="1e-9" selected>nF</option>
-                                <option value="1e-6">uF</option>
+                                <option value="1e-6">µF</option>
                             </select>
                         </div>
                     </div>
@@ -1452,7 +1452,7 @@
                         <div class="input-card">
                             <label for="ind-smd-unit">Unità di base del codice</label>
                             <select id="ind-smd-unit" class="unit-select" onchange="calcInductors()">
-                                <option value="1e-6" selected>uH</option>
+                                <option value="1e-6" selected>µH</option>
                                 <option value="1e-9">nH</option>
                             </select>
                         </div>
@@ -1521,7 +1521,25 @@
                             </select>
                         </div>
                     </div>
-                    <p class="input-note">Valore in uH, schema EIA a 4 bande come per i resistori. Il codice militare (banda argento larga iniziale) non è supportato.</p>
+                    <p class="input-note">Valore in µH, schema EIA a 4 bande come per i resistori. Il codice militare (banda argento larga iniziale) non è supportato.</p>
+                    <div class="schematic-wrapper">
+                        <div class="schematic-header">
+                            <span>Anteprima Induttore Assiale</span>
+                            <span class="schematic-badge" id="ind-cc-badge">---</span>
+                        </div>
+                        <div class="schematic-canvas">
+                            <!-- Bande persistenti: renderIndColorBands() aggiorna solo style.fill -->
+                            <svg id="ind-axial-svg" width="460" height="120" viewBox="0 0 460 120" role="img" aria-label="Anteprima induttore assiale con codice colori a 4 bande">
+                                <line class="cc-lead" x1="20" y1="60" x2="115" y2="60"/>
+                                <line class="cc-lead" x1="345" y1="60" x2="440" y2="60"/>
+                                <rect class="cc-body-ind" x="115" y="34" width="230" height="52" rx="14"/>
+                                <rect class="cc-band" data-band="0" x="155" y="34" width="14" height="52"/>
+                                <rect class="cc-band" data-band="1" x="190" y="34" width="14" height="52"/>
+                                <rect class="cc-band" data-band="2" x="225" y="34" width="14" height="52"/>
+                                <rect class="cc-band" data-band="3" x="295" y="34" width="14" height="52"/>
+                            </svg>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- BLOCCO C: SERIE E PARALLELO -->
@@ -1546,7 +1564,7 @@
                                 <input type="number" id="ind-l1" value="10" step="any" min="0" oninput="calcInductors()">
                                 <select id="ind-l1-unit" class="unit-select" aria-label="Unità di L1" onchange="calcInductors()">
                                     <option value="1e-9">nH</option>
-                                    <option value="1e-6" selected>uH</option>
+                                    <option value="1e-6" selected>µH</option>
                                     <option value="1e-3">mH</option>
                                 </select>
                             </div>
@@ -1557,7 +1575,7 @@
                                 <input type="number" id="ind-l2" value="22" step="any" min="0" oninput="calcInductors()">
                                 <select id="ind-l2-unit" class="unit-select" aria-label="Unità di L2" onchange="calcInductors()">
                                     <option value="1e-9">nH</option>
-                                    <option value="1e-6" selected>uH</option>
+                                    <option value="1e-6" selected>µH</option>
                                     <option value="1e-3">mH</option>
                                 </select>
                             </div>
@@ -1583,7 +1601,7 @@
                                 <input type="number" id="ind-xl-l" value="10" step="any" min="0" oninput="calcInductors()">
                                 <select id="ind-xl-lunit" class="unit-select" aria-label="Unità di L" onchange="calcInductors()">
                                     <option value="1e-9">nH</option>
-                                    <option value="1e-6" selected>uH</option>
+                                    <option value="1e-6" selected>µH</option>
                                     <option value="1e-3">mH</option>
                                     <option value="1">H</option>
                                 </select>

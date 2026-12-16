@@ -136,7 +136,7 @@ function calcRegulator() {
 
     if (specs.fixed) {
         r2ValEl.textContent = `Fisso ${vout.toFixed(1)} V`;
-        r2SubEl.textContent = 'Nessun partitore esterno richiesto (solo cap 0.33uF / 0.1uF)';
+        r2SubEl.textContent = 'Nessun partitore esterno richiesto (solo cap 0.33µF / 0.1µF)';
     } else {
         if (vout <= specs.vref) {
             r2ValEl.textContent = 'Vout <= 1.25 V';
@@ -259,7 +259,7 @@ function decodeCapCode() {
         const farads = pf * 1e-12;
         const tolTxt = tolChar && tolMap[tolChar] ? `Tolleranza ${tolChar} (${tolMap[tolChar]})` : 'Tolleranza non specificata';
         valEl.textContent = `${formatFarads(farads)} (${formatNumber(pf)} pF)`;
-        subEl.textContent = `${(pf / 1000).toFixed(3)} nF | ${(pf / 1e6).toFixed(6)} uF — ${tolTxt}`;
+        subEl.textContent = `${(pf / 1000).toFixed(3)} nF | ${(pf / 1e6).toFixed(6)} µF — ${tolTxt}`;
         return;
     }
 
@@ -357,7 +357,7 @@ function decodeIndSmdCode() {
     const unitNote = res.forcedNh ? ' — "N" indica sempre nH' : '';
     setIndBox('ind-smd-val', 'ind-smd-sub',
         formatHenries(res.henries),
-        `${Number(uH.toPrecision(4))} uH — ${tolTxt}${unitNote}`,
+        `${Number(uH.toPrecision(4))} µH — ${tolTxt}${unitNote}`,
         false);
 }
 
@@ -386,6 +386,8 @@ function decodeIndColorCode() {
     const m = parseInt(document.getElementById('ind-band3')?.value, 10);
     const tol = parseInt(document.getElementById('ind-band4')?.value, 10);
 
+    renderIndColorBands();
+
     const res = calcIndColorValue(d1, d2, m, tol);
     if (res.error) {
         setIndBox('ind-color-val', 'ind-color-sub', 'Bande non valide', res.error, true);
@@ -397,8 +399,38 @@ function decodeIndColorCode() {
     const uH = res.henries * 1e6;
     setIndBox('ind-color-val', 'ind-color-sub',
         `${formatHenries(res.henries)} ±${res.tolPct}%`,
-        `${Number(uH.toPrecision(3))} uH — range ${formatHenries(lMin)} … ${formatHenries(lMax)}`,
+        `${Number(uH.toPrecision(3))} µH — range ${formatHenries(lMin)} … ${formatHenries(lMax)}`,
         false);
+}
+
+/* Anteprima grafica dell'induttore assiale (solo rappresentazione, nessun calcolo).
+   Mappa i value delle select sugli indici di COLOR_CODES (passive.js):
+   cifre 0..9 -> stesso indice; esponente -2/-1 -> argento/oro; tolleranza 20% -> nessuna banda. */
+const IND_BAND_MULT_IDX = { '-2': 11, '-1': 10, '0': 0, '1': 1, '2': 2, '3': 3, '4': 4 };
+const IND_BAND_TOL_IDX = { '5': 10, '10': 11, '20': null };
+
+function renderIndColorBands() {
+    const svg = document.getElementById('ind-axial-svg');
+    if (!svg || typeof setAxialBandColors !== 'function') return;
+
+    const hexOf = idx => (idx === null || idx === undefined || !COLOR_CODES[idx]) ? null : COLOR_CODES[idx].hex;
+    const v = n => document.getElementById(`ind-band${n}`)?.value;
+    const d1 = parseInt(v(1), 10);
+    const d2 = parseInt(v(2), 10);
+
+    setAxialBandColors(svg, [
+        hexOf(Number.isInteger(d1) && d1 >= 0 && d1 <= 9 ? d1 : null),
+        hexOf(Number.isInteger(d2) && d2 >= 0 && d2 <= 9 ? d2 : null),
+        hexOf(IND_BAND_MULT_IDX[v(3)]),
+        hexOf(IND_BAND_TOL_IDX[v(4)])
+    ]);
+
+    // Badge dell'anteprima: stesso valore del riquadro risultati (funzione pura, nessun effetto)
+    const badge = document.getElementById('ind-cc-badge');
+    if (badge) {
+        const res = calcIndColorValue(d1, d2, parseInt(v(3), 10), parseInt(v(4), 10));
+        badge.textContent = res.error ? '---' : `${formatHenries(res.henries)} ±${res.tolPct}%`;
+    }
 }
 
 /* Funzione pura: serie e parallelo di due induttori SENZA accoppiamento magnetico (M = 0)

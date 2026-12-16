@@ -160,7 +160,7 @@ function formatTimeSec(sec) {
     if (!isFinite(sec) || sec <= 0) return "0.00 s";
     if (sec >= 1) return sec.toFixed(3) + " s";
     if (sec >= 1e-3) return (sec * 1e3).toFixed(3) + " ms";
-    if (sec >= 1e-6) return (sec * 1e6).toFixed(2) + " us";
+    if (sec >= 1e-6) return (sec * 1e6).toFixed(2) + " µs";
     return (sec * 1e9).toFixed(2) + " ns";
 }
 
@@ -168,14 +168,14 @@ function formatHenries(val) {
     if (!isFinite(val) || val <= 0) return "0 H";
     if (val >= 1) return val.toFixed(2) + " H";
     if (val >= 1e-3) return (val * 1e3).toFixed(2) + " mH";
-    if (val >= 1e-6) return (val * 1e6).toFixed(2) + " uH";
+    if (val >= 1e-6) return (val * 1e6).toFixed(2) + " µH";
     return (val * 1e9).toFixed(2) + " nH";
 }
 
 function formatFarads(val) {
     if (!isFinite(val) || val <= 0) return "0 F";
     if (val >= 1e-3) return (val * 1e3).toFixed(2) + " mF";
-    if (val >= 1e-6) return (val * 1e6).toFixed(2) + " uF";
+    if (val >= 1e-6) return (val * 1e6).toFixed(2) + " µF";
     if (val >= 1e-9) return (val * 1e9).toFixed(2) + " nF";
     return (val * 1e12).toFixed(2) + " pF";
 }
