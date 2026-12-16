@@ -249,7 +249,17 @@ input[type="number"]::-webkit-outer-spin-button:hover {
     gap: 16px;
 }
 
+/* La tool-card è un <button>: azzera gli stili predefiniti del browser */
 .tool-card {
+    -webkit-appearance: none;
+    appearance: none;
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+    text-align: left;
+    text-transform: none;
+    width: 100%;
+    margin: 0;
     background: var(--bg-surface);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-lg);
@@ -262,10 +272,21 @@ input[type="number"]::-webkit-outer-spin-button:hover {
     transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
 }
 
-.tool-card:hover {
+.tool-card:hover,
+.tool-card:focus-visible {
     transform: translateY(-3px);
     border-color: var(--accent-primary-soft);
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+}
+
+/* Focus da tastiera: anello azzurro coerente con --border-focus */
+.tool-card:focus-visible {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 2px;
+}
+
+.tool-card:focus:not(:focus-visible) {
+    outline: none;
 }
 
 .tool-card-top {
@@ -303,14 +324,20 @@ input[type="number"]::-webkit-outer-spin-button:hover {
     white-space: nowrap;
 }
 
-.tool-card h3 {
+.tool-card-text {
+    display: block;
+}
+
+.tool-card-title {
+    display: block;
     font-size: 1.05rem;
     font-weight: 700;
     margin-bottom: 6px;
     color: var(--text-primary);
 }
 
-.tool-card p {
+.tool-card-desc {
+    display: block;
     font-size: 0.83rem;
     color: var(--text-secondary);
     line-height: 1.45;
@@ -331,7 +358,8 @@ input[type="number"]::-webkit-outer-spin-button:hover {
     transition: transform 0.15s ease;
 }
 
-.tool-card:hover .tool-arrow {
+.tool-card:hover .tool-arrow,
+.tool-card:focus-visible .tool-arrow {
     transform: translateX(4px);
 }
 
